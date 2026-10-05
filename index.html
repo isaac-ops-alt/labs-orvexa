@@ -9,13 +9,21 @@
 <meta property="og:title" content="Orvexa Labs — Technology, AI & Innovation"/>
 <meta property="og:description" content="Orvexa Labs builds digital products and helps businesses turn technology, AI and automation into real-world solutions."/>
 <meta property="og:type" content="website"/>
+<meta property="og:url" content="https://orvexalab.tech/"/>
+<meta property="og:image" content="https://orvexalab.tech/assets/og-image.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="628"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#080810"/>
 
-<link rel="icon" type="image/png" href="Orvexa logo.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/orvexa-mark.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Poppins:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<script>(function(d){d.classList.add("js");try{if(sessionStorage.getItem("orvx-seen"))d.classList.add("quick")}catch(e){}try{if(window.CSS&&CSS.registerProperty&&(CSS.supports("mask-composite","intersect")||CSS.supports("-webkit-mask-composite","source-in")))d.classList.add("houdini")}catch(e){}})(document.documentElement)</script>
 <style>
 :root {
   --bg: #080810;
@@ -77,8 +85,6 @@ section{padding:100px 0}
 #nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:var(--trans)}
 #nav.scrolled{background:rgba(8,8,16,0.92);backdrop-filter:blur(20px);padding:14px 0;border-bottom:1px solid var(--border2)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.03em}
-.nav-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .nav-links{display:flex;align-items:center;gap:8px}
 .nav-links a{font-size:.9rem;font-weight:500;color:var(--text2);padding:8px 14px;border-radius:8px;transition:var(--trans)}
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.04)}
@@ -329,9 +335,6 @@ footer{background:var(--bg2);border-top:1px solid var(--border2);padding:64px 0 
 /* ── DIVIDER ── */
 .section-divider{height:1px;background:var(--border2);margin:0}
 
-/* ── ANIMATIONS ── */
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
-.fade-in.visible{opacity:1;transform:translateY(0)}
 
 /* ── SCROLL INDICATOR ── */
 ::-webkit-scrollbar{width:4px}
@@ -354,14 +357,8 @@ footer{background:var(--bg2);border-top:1px solid var(--border2);padding:64px 0 
 @keyframes gradShift{to{background-position:280% center}}
 
 /* Hero entry animations */
-@keyframes heroFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes badgePulseShadow{0%,100%{box-shadow:0 0 0 0 rgba(108,59,255,0)}50%{box-shadow:0 0 28px rgba(108,59,255,0.45)}}
 @keyframes glowBreath{0%,100%{opacity:1;transform:translateX(-50%) scale(1)}50%{opacity:.5;transform:translateX(-50%) scale(1.25)}}
-.hero-badge{animation:heroFadeUp .8s cubic-bezier(0.16,1,0.3,1) .1s both,badgePulseShadow 3.5s ease-in-out 1.1s infinite}
-.hero h1{animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) .3s both}
-.hero-sub{animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) .5s both}
-.hero-ctas{animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) .7s both}
-.marquee-wrap{animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) .9s both}
 .hero-glow{animation:glowBreath 7s ease-in-out infinite}
 
 /* Ambient background orbs */
@@ -380,13 +377,6 @@ footer{background:var(--bg2);border-top:1px solid var(--border2);padding:64px 0 
 /* Subtle noise texture overlay */
 body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.026;pointer-events:none;z-index:9998}
 
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(0.16,1,0.3,1)}
-.reveal.visible{opacity:1;transform:none}
-[data-delay="1"].reveal{transition-delay:.08s}
-[data-delay="2"].reveal{transition-delay:.16s}
-[data-delay="3"].reveal{transition-delay:.24s}
-[data-delay="4"].reveal{transition-delay:.32s}
 
 /* 3D tilt */
 .tilt{transform-style:preserve-3d;will-change:transform}
@@ -417,25 +407,16 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .process-step:hover .num{opacity:.95}
 .process-step .num{transition:opacity .3s}
 
-/* CTA border pulse */
-.cta-block{animation:ctaBorder 5s ease-in-out infinite}
-@keyframes ctaBorder{0%,100%{border-color:rgba(108,59,255,0.2)}50%{border-color:rgba(192,132,252,0.55)}}
 
 /* Featured pricing card shimmer */
 .pricing-card.featured{overflow:hidden}
 .pricing-card.featured::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.04) 50%,transparent 65%);background-size:200% 100%;animation:featShimmer 3.5s ease-in-out infinite;pointer-events:none}
 @keyframes featShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-/* Hero particles canvas */
-#hero-shader{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#hero-shader canvas{display:block;width:100%!important;height:100%!important}
 
 /* Blog card hover */
 .blog-card:hover{transform:translateY(-6px);border-color:rgba(108,59,255,0.3);box-shadow:0 16px 40px rgba(108,59,255,0.14)}
 
-/* Nav logo hover glow */
-.nav-logo:hover span{filter:drop-shadow(0 0 12px rgba(192,132,252,0.6))}
-.nav-logo span{transition:filter .3s}
 
 /* Section label enhanced */
 .section-label{position:relative}
@@ -450,11 +431,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 /* ── LOADER ── */
 #loader{position:fixed;inset:0;background:#080810;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease}
 #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loader-logo{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,#6C3BFF,#C084FC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:loaderPulse .9s ease-in-out both}
-@keyframes loaderPulse{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
 
-/* ── PROGRESS BAR ── */
-#progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#6C3BFF,#C084FC);width:0%;z-index:9997;transition:width .1s linear;pointer-events:none}
 
 /* ── TOAST ── */
 #toast-container{position:fixed;bottom:24px;right:24px;z-index:9995;display:flex;flex-direction:column;gap:10px;pointer-events:none}
@@ -464,9 +441,6 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 @keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
 
-/* ── PAGE TRANSITION ── */
-.page.fade-enter{animation:pageFadeIn .4s cubic-bezier(0.16,1,0.3,1) both}
-@keyframes pageFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ── BACK TO TOP ── */
 #back-to-top{position:fixed;bottom:24px;left:24px;width:40px;height:40px;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s,border-color .3s;z-index:990;color:var(--text2)}
@@ -480,13 +454,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .nav-mobile-toggle.open span:nth-child(2){opacity:0;transform:scaleX(0)}
 .nav-mobile-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-/* ── SMOOTH FAQ ACCORDION ── */
-.faq-a{max-height:0;overflow:hidden;padding:0 24px;transition:max-height .4s cubic-bezier(0.16,1,0.3,1),padding .3s ease;color:var(--text2);font-size:.92rem;line-height:1.75;display:block!important}
-.faq-item.open .faq-a{max-height:340px;padding:0 24px 20px}
 
-/* ── TYPEWRITER CURSOR ── */
-.typewriter::after{content:'|';animation:cursorBlink 1s step-end infinite;color:var(--p2);-webkit-text-fill-color:var(--p2)}
-@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
 
 /* ── STATS STRIP ── */
 .stats-strip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center}
@@ -499,8 +467,6 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 /* ── WORK FILTER ANIMATION ── */
 @keyframes cardFilterIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
 
-/* ── REDUCED MOTION ── */
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ── LIQUID GLASS BUTTON ── */
 .btn-liquid{
@@ -600,7 +566,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
    NEW: PRODUCT / LAB / TRANSFORMATION LAYER
    ════════════════════════════════ */
 
-/* ── PRODUCT FEATURE (OverCome) ── */
+/* ── PRODUCT FEATURE (Skalen) ── */
 .product-feature{background:var(--surface);border:1px solid rgba(108,59,255,0.25);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;position:relative;overflow:hidden;margin-top:60px}
 .product-feature::before{content:'';position:absolute;top:-30%;right:-10%;width:500px;height:500px;background:radial-gradient(ellipse,rgba(192,132,252,0.16) 0%,transparent 65%);pointer-events:none}
 @media(max-width:900px){.product-feature{grid-template-columns:1fr;padding:36px 28px}}
@@ -612,9 +578,6 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .product-feature-item::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--grad2)}
 .product-visual{position:relative;background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
 .product-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(108,59,255,0.18),transparent 60%)}
-.product-visual-row{position:relative;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border2);border-radius:12px;padding:14px 16px}
-.product-visual-dot{width:8px;height:8px;border-radius:50%;background:var(--grad2);flex-shrink:0}
-.product-visual-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(108,59,255,0.4),rgba(192,132,252,0.15));width:100%}
 .built-by{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--text3);margin-top:8px}
 .built-by strong{color:var(--p3)}
 
@@ -671,12 +634,6 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .work-split-label h3{font-size:1.1rem;font-family:'Syne',sans-serif}
 .work-split-label .line{flex:1;height:1px;background:var(--border2)}
 
-/* ── AI NETWORK HERO OVERLAY ── */
-.hero-network{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5}
-.hero-network circle{fill:var(--p3);opacity:.55;animation:nodePulse 4s ease-in-out infinite}
-.hero-network line{stroke:url(#netGrad);stroke-width:1;opacity:.3}
-@keyframes nodePulse{0%,100%{opacity:.3}50%{opacity:.85}}
-@media(max-width:768px){.hero-network{opacity:.3}}
 
 /* ── TEAM ── */
 .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
@@ -690,12 +647,216 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 .team-role{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p3);margin-bottom:6px}
 .team-name{margin-bottom:10px;font-size:1.05rem}
 .team-desc{font-size:.85rem}
+/* ════════════════════════════════
+   MOTION SYSTEM — brand, choreography, interaction
+   ════════════════════════════════ */
+:root{
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-io:cubic-bezier(0.65,0,0.35,1);
+  --sk-navy:#101C2C;
+  --sk-cream:#F7F5EF;
+  --mark:url(assets/orvexa-mark.png);
+}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --wipe{syntax:'<angle>';inherits:false;initial-value:360deg}
+
+/* ── BRAND LOCKUP (atom · rule · ORVEXA / LABS) ── */
+.brand{--s:.36;--subx:3.9;display:inline-flex;align-items:center;flex-shrink:0;font-size:19px;line-height:1;color:#f2eeff;margin-right:1.2em;-webkit-tap-highlight-color:transparent}
+.brand-mark{flex-shrink:0;width:2.11em;height:2.11em;background:#d5cff0;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;transition:transform 1.4s var(--ease-out),background-color .5s}
+.brand-rule{flex-shrink:0;width:1px;height:2.07em;margin:0 .32em 0 .3em;background:rgba(150,153,176,.7)}
+.brand-word{position:relative;display:block;font-family:'Poppins','DM Sans',sans-serif;transform:translateY(-.085em)}
+.brand-name{display:block;font-weight:700;letter-spacing:.03em;white-space:nowrap;text-shadow:0 0 .45em rgba(139,92,246,.75),0 0 1.1em rgba(108,59,255,.5);transition:text-shadow .5s}
+.brand-sub{position:absolute;left:calc(var(--subx) * 1em / var(--s));top:calc(.9em / var(--s));font-size:calc(var(--s) * 1em);font-weight:500;letter-spacing:.24em;color:#b7b3d2;white-space:nowrap}
+a.brand:hover .brand-mark{transform:rotate(120deg);background-color:#fff}
+a.brand:hover .brand-name{text-shadow:0 0 .5em rgba(192,132,252,.95),0 0 1.4em rgba(108,59,255,.7)}
+.brand--footer{font-size:20px}
+@media(max-width:768px){.brand{font-size:17px}}
+
+/* ── INTRO (loader) ── */
+#loader{transition:opacity .4s ease,visibility .4s ease}
+#loader.iris{pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--iris,0px) - 160px),#000 var(--iris,0px));mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--iris,0px) - 160px),#000 var(--iris,0px))}
+.brand--intro{--s:.27;--subx:4.07;font-size:clamp(26px,6.4vw,54px);margin:0;padding-right:.74em;transition:transform .5s var(--ease-io),opacity .35s ease,filter .5s ease}
+#loader.iris .brand--intro{transform:scale(1.14);opacity:0;filter:blur(8px)}
+.brand--intro .brand-mark{animation:markIn 1s var(--ease-out) .05s both}
+.houdini .brand--intro .brand-mark{-webkit-mask:var(--mark) center/contain no-repeat,conic-gradient(from -90deg,#000 var(--wipe),transparent var(--wipe));mask:var(--mark) center/contain no-repeat,conic-gradient(from -90deg,#000 var(--wipe),transparent var(--wipe));-webkit-mask-composite:source-in;mask-composite:intersect;animation:markSpin 1.15s var(--ease-out) .05s both,markWipe 1s var(--ease-io) .05s both}
+.brand--intro .brand-rule{transform-origin:50% 50%;animation:ruleIn .7s var(--ease-out) .45s both}
+.brand--intro .brand-name span{display:inline-block;animation:letterIn .75s var(--ease-out) both}
+.brand--intro .brand-name span:nth-child(1){animation-delay:.5s}
+.brand--intro .brand-name span:nth-child(2){animation-delay:.55s}
+.brand--intro .brand-name span:nth-child(3){animation-delay:.6s}
+.brand--intro .brand-name span:nth-child(4){animation-delay:.65s}
+.brand--intro .brand-name span:nth-child(5){animation-delay:.7s}
+.brand--intro .brand-name span:nth-child(6){animation-delay:.75s}
+.brand--intro .brand-sub{animation:subIn .8s var(--ease-out) .95s both}
+@keyframes markIn{from{opacity:0;transform:rotate(-120deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes markSpin{from{transform:rotate(-70deg) scale(.86)}to{transform:none}}
+@keyframes markWipe{from{--wipe:0deg}to{--wipe:360deg}}
+@keyframes ruleIn{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes letterIn{from{opacity:0;transform:translate3d(0,.55em,0);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes subIn{from{opacity:0;transform:translate3d(-.8em,0,0)}to{opacity:1;transform:none}}
+.quick .brand--intro *{animation-duration:.25s!important;animation-delay:0s!important}
+
+/* ── NAV ── */
+#nav{transition:transform .6s var(--ease-out),background-color .35s ease,padding .45s var(--ease-out),border-color .35s ease}
+#nav.nav-hidden{transform:translate3d(0,-105%,0)}
+html.js body:not(.loaded) #nav{transform:translate3d(0,-105%,0)}
+body.loaded #nav{animation:navIn 1s var(--ease-out) .1s backwards}
+@keyframes navIn{from{transform:translate3d(0,-105%,0)}to{transform:none}}
+.nav-links{position:relative}
+.nav-pill{position:absolute;top:0;left:0;border-radius:8px;background:rgba(255,255,255,.06);opacity:0;pointer-events:none;transition:transform .45s var(--ease-out),width .45s var(--ease-out),height .45s var(--ease-out),opacity .25s ease}
+.nav-links.has-pill a:not(.btn):hover{background:transparent}
+.nav-links a:not(.btn){position:relative}
+.nav-links a[data-page]:not(.btn)::after{content:'';position:absolute;left:14px;right:14px;bottom:2px;height:1.5px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--ease-out)}
+.nav-links a[data-page].active:not(.btn)::after{transform:scaleX(1)}
+@media(max-width:768px){
+  .nav-links{position:absolute;display:flex;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,-10px,0);transition:opacity .3s ease,transform .45s var(--ease-out),visibility 0s linear .3s}
+  .nav-links.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .45s var(--ease-out),visibility 0s}
+  .nav-links a{opacity:0;transform:translate3d(0,10px,0);transition:opacity .35s ease,transform .5s var(--ease-out),color .3s,background .3s}
+  .nav-links.open a{opacity:1;transform:none}
+  .nav-links.open a:nth-of-type(1){transition-delay:.04s}
+  .nav-links.open a:nth-of-type(2){transition-delay:.08s}
+  .nav-links.open a:nth-of-type(3){transition-delay:.12s}
+  .nav-links.open a:nth-of-type(4){transition-delay:.16s}
+  .nav-links.open a:nth-of-type(5){transition-delay:.2s}
+  .nav-links.open a:nth-of-type(6){transition-delay:.24s}
+  .nav-links a[data-page]:not(.btn)::after{right:auto;width:22px;bottom:4px}
+  .nav-pill{display:none}
+}
+
+/* ── PROGRESS BAR (transform-driven) ── */
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#6C3BFF,#C084FC);transform:scaleX(0);transform-origin:0 50%;z-index:9997;pointer-events:none}
+
+/* ── HERO ── */
+.hero-orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;transform:scale(calc(1 + var(--sp,0) * .14));-webkit-mask-image:radial-gradient(ellipse 78% 80% at 50% 44%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 78% 80% at 50% 44%,#000 52%,transparent 100%)}
+.hero-content{transform:translate3d(0,calc(var(--sp,0) * 64px),0);opacity:calc(1 - var(--sp,0))}
+html.js body:not(.loaded) .hero-badge,html.js body:not(.loaded) .hero-sub,html.js body:not(.loaded) .hero-ctas>*,html.js body:not(.loaded) .hero .marquee-wrap{opacity:0}
+body.loaded .hero-badge{animation:riseIn .9s var(--ease-out) .1s backwards,badgePulseShadow 3.5s ease-in-out 1.6s infinite}
+body.loaded .hero-sub{animation:riseBlur 1.1s var(--ease-out) .7s backwards}
+body.loaded .hero-ctas>*{animation:riseIn .9s var(--ease-out) backwards}
+body.loaded .hero-ctas>*:nth-child(1){animation-delay:.9s}
+body.loaded .hero-ctas>*:nth-child(2){animation-delay:.98s}
+body.loaded .hero-ctas>*:nth-child(3){animation-delay:1.06s}
+body.loaded .hero .marquee-wrap{animation:fadeIn 1.4s ease 1.3s backwards}
+@keyframes riseIn{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+@keyframes riseBlur{from{opacity:0;transform:translate3d(0,22px,0);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+@media(max-width:560px){.hero-title{font-size:clamp(1.7rem,9.3vw,2.6rem)}.hero-orbit{opacity:.8}}
+
+/* Split headlines: each word rises through its own mask */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.14em .05em .2em;margin:-.14em -.05em -.2em}
+.wi{display:inline-block}
+html.js [data-split]:not(.is-in) .wi{transform:translate3d(0,130%,0)}
+[data-split].is-in .wi{animation:wordUp 1.05s var(--ease-out) backwards;animation-delay:calc(var(--d,0s) + var(--i,0) * 55ms)}
+@keyframes wordUp{from{transform:translate3d(0,130%,0)}to{transform:none}}
+
+/* Rotating word (kept on one line with its full stop) */
+.rotor-wrap{display:inline-block;white-space:nowrap}
+.rotor{display:inline-block;position:relative;vertical-align:bottom;box-sizing:content-box;height:1.15em;padding:.14em .05em .2em;margin:-.14em -.05em -.2em;overflow:hidden;white-space:nowrap;transition:width .7s var(--ease-out)}
+.rotor-word{position:absolute;left:.05em;top:.14em;display:block;line-height:1.15}
+
+/* ── SCROLL REVEALS ── */
+.rv{opacity:0}
+.section-label::before{transform-origin:0 50%;transition:transform .9s var(--ease-out) .15s}
+html.js .section-label.rv::before{transform:scaleX(0)}
+.work-card.is-in .work-card-img img,.blog-card.is-in .blog-card-img img{animation:imgSettle 1.6s var(--ease-out) backwards}
+@keyframes imgSettle{from{transform:scale(1.22)}to{transform:scale(1)}}
+.work-split-label .line{transform-origin:0 50%;transition:transform 1.2s var(--ease-out) .2s}
+html.js .work-split-label.rv .line{transform:scaleX(0)}
+
+/* Process: accent line draws across each step as it arrives */
+.process-step::before{content:'';position:absolute;top:-1px;left:16px;right:16px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease-out) .3s}
+.process-step.is-in::before{transform:scaleX(1)}
+
+/* Flow: a pulse travels Understand → Improve */
+.flow-step{position:relative}
+.flow-step::before{content:'';position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(192,132,252,.75);box-shadow:inset 0 0 26px rgba(108,59,255,.22),0 0 22px rgba(108,59,255,.18);opacity:0;pointer-events:none}
+.flow-step.is-in::before{animation:flowPulse 6s ease-in-out infinite}
+.flow-step:nth-child(2)::before{animation-delay:1.2s}
+.flow-step:nth-child(3)::before{animation-delay:2.4s}
+.flow-step:nth-child(4)::before{animation-delay:3.6s}
+.flow-step:nth-child(5)::before{animation-delay:4.8s}
+@keyframes flowPulse{0%,24%,100%{opacity:0}8%,14%{opacity:1}}
+
+/* ── CARD SPOTLIGHT (border light follows the cursor) ── */
+.spot{position:relative}
+.spot::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(205,170,255,.95),rgba(108,59,255,.35) 45%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .45s ease;pointer-events:none;z-index:2}
+.spot:hover::after{opacity:1}
+
+/* ── CTA: light orbits the border ── */
+.cta-block::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 62%,rgba(192,132,252,.95) 80%,rgba(108,59,255,.9) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:angSpin 7s linear infinite;pointer-events:none}
+@keyframes angSpin{to{--ang:360deg}}
+
+/* ── BUTTONS ── */
+.btn-primary{overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.34) 50%,transparent 68%);transform:translate3d(-130%,0,0);transition:transform 0s;pointer-events:none}
+.btn-primary:hover::before{transform:translate3d(130%,0,0);transition:transform .95s var(--ease-out)}
+.btn:active,.btn-liquid:active{transform:scale(.97)!important;transition-duration:.12s!important}
+
+/* ── FAQ: height animates on the grid track ── */
+.faq-a{display:grid!important;grid-template-rows:0fr;padding:0 24px;transition:grid-template-rows .55s var(--ease-out);color:var(--text2);font-size:.92rem;line-height:1.75}
+.faq-a-in{min-height:0;overflow:hidden;opacity:0;transform:translate3d(0,-6px,0);transition:opacity .35s ease,transform .5s var(--ease-out),padding .5s var(--ease-out)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-item.open .faq-a-in{opacity:1;transform:none;padding-bottom:20px}
+.faq-item{transition:border-color .35s ease,background-color .35s ease}
+.faq-item.open{border-color:rgba(108,59,255,.35);background:rgba(108,59,255,.04)}
+
+/* ── SKALEN ── */
+.sk-title{margin-bottom:18px;line-height:0}
+.sk-title img{height:clamp(34px,4.4vw,48px);width:auto;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease-io) .3s}
+.product-feature.is-in .sk-title img,html:not(.js) .sk-title img{clip-path:inset(0 0 0 0)}
+.built-by{gap:8px}
+.built-by-mark{width:20px;height:20px;background:var(--p3);-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;animation:slowSpin 24s linear infinite}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.sk-visual{min-height:340px;align-items:center;justify-content:center;gap:0;padding:40px 32px 76px;background:radial-gradient(120% 95% at 28% 0%,#1d3150 0%,var(--sk-navy) 46%,#0a121d 100%);border-color:rgba(247,245,239,.1);isolation:isolate}
+.sk-visual::before{background:radial-gradient(340px circle at calc(50% + var(--px,0) * 60%) calc(46% + var(--py,0) * 60%),rgba(247,245,239,.09),transparent 65%);transition:background .2s}
+.sk-grid{position:absolute;inset:-34px;z-index:-1;background-image:linear-gradient(rgba(247,245,239,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(247,245,239,.055) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 100%);animation:skGrid 9s linear infinite;transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -14px),0)}
+@keyframes skGrid{to{background-position:34px 34px}}
+.sk-rings{position:absolute;left:50%;top:46%;width:min(46%,210px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.sk-rings i{position:absolute;inset:0;border:1px solid rgba(247,245,239,.5);border-radius:14%;opacity:0;transform:rotate(45deg) scale(.55)}
+.sk-visual.is-in .sk-rings i{animation:skRing 5.4s cubic-bezier(.2,.6,.3,1) 1.5s infinite}
+.sk-visual.is-in .sk-rings i:nth-child(2){animation-delay:3.3s}
+.sk-visual.is-in .sk-rings i:nth-child(3){animation-delay:5.1s}
+@keyframes skRing{0%{opacity:0;transform:rotate(45deg) scale(.55)}12%{opacity:.34}100%{opacity:0;transform:rotate(45deg) scale(1.75)}}
+.sk-mark{position:relative;width:min(46%,200px);height:auto;overflow:visible;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));transform:translate3d(calc(var(--px,0) * 16px),calc(var(--py,0) * 16px),0);transition:transform .7s var(--ease-out)}
+.sk-visual.is-in .sk-mark{animation:skFloat 7s ease-in-out 2s infinite}
+@keyframes skFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.sk-ribbon{fill:none;stroke:var(--sk-cream);stroke-width:150;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1}
+.sk-visual.is-in .sk-ribbon{animation:skDraw 1.7s var(--ease-io) .25s forwards}
+@keyframes skDraw{to{stroke-dashoffset:0}}
+.sk-sheen{transform:skewX(-24deg);opacity:0}
+.sk-visual.is-in .sk-sheen{animation:skSheen 6.5s var(--ease-io) 2.2s infinite}
+@keyframes skSheen{0%{opacity:.9;transform:translateX(0) skewX(-24deg)}26%,100%{opacity:.9;transform:translateX(1500px) skewX(-24deg)}}
+.sk-chip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;border:1px solid rgba(247,245,239,.22);background:rgba(247,245,239,.06);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sk-cream);white-space:nowrap}
+.sk-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:#ffb454;animation:pulse 2s infinite}
+.work-card-img .mock-skalen{background:radial-gradient(120% 95% at 28% 0%,#1d3150 0%,var(--sk-navy) 50%,#0a121d 100%);opacity:1;position:relative;overflow:hidden}
+.work-card-img .mock-skalen img{width:58%;height:auto;object-fit:contain;transition:transform .7s var(--ease-out)}
+.work-card:hover .work-card-img .mock-skalen img{transform:scale(1.05)}
+.work-card-img .mock-skalen::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent,rgba(247,245,239,.16),transparent);transform:translate3d(-140%,0,0) skewX(-18deg)}
+.work-card:hover .work-card-img .mock-skalen::after{transform:translate3d(320%,0,0) skewX(-18deg);transition:transform 1.1s var(--ease-out)}
+
+/* ── FOOTER ── */
+footer{position:relative;overflow:hidden}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(192,132,252,.7),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:footLine 8s linear infinite}
+@keyframes footLine{from{background-position:-100% 0}to{background-position:300% 0}}
+
+/* ── REDUCED MOTION ── */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .hero-content,.hero-orbit{transform:none!important;opacity:1!important}
+  .wi{transform:none!important}
+  .rv{opacity:1!important}
+  .marquee-track,.sk-grid,.built-by-mark{animation:none!important}
+  .sk-ribbon{stroke-dashoffset:0!important}
+  .sk-sheen,.sk-rings{display:none}
+  .sk-title img{clip-path:none!important}
+}
 </style>
 </head>
 <body>
 
 <!-- LOADER -->
-<div id="loader"><div class="loader-logo">Orvexa Labs</div></div>
+<div id="loader" aria-hidden="true"><div class="brand brand--intro"><span class="brand-mark" aria-hidden="true"></span><span class="brand-rule" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"><span class="brand-name"><span>O</span><span>R</span><span>V</span><span>E</span><span>X</span><span>A</span></span><span class="brand-sub">LABS</span></span></div></div>
 <!-- PROGRESS BAR -->
 <div id="progress-bar"></div>
 <!-- TOAST -->
@@ -707,7 +868,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <nav id="nav">
 <div class="container">
 <div class="nav-inner">
-<a class="nav-logo" href="#" onclick="showPage('home')"><img src="Orvexa logo.png" alt="Orvexa Labs" onerror="this.style.display='none'" style="height:28px;width:auto;vertical-align:middle;margin-right:4px"><span>Orvexa</span> Labs</a>
+<a class="brand" href="#" onclick="showPage('home')" aria-label="Orvexa Labs — home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-rule" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"><span class="brand-name">ORVEXA</span><span class="brand-sub">LABS</span></span></a>
 <div class="nav-links" id="navLinks">
 <a href="#" data-page="products" onclick="showPage('products')">Products</a>
 <a href="#" data-page="services" onclick="showPage('services')">Services</a>
@@ -729,21 +890,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 
 <!-- HERO -->
 <section class="hero">
-<div id="hero-shader"></div>
-<svg class="hero-network" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="netGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6C3BFF"/><stop offset="100%" stop-color="#C084FC"/></linearGradient></defs>
-<line x1="110" y1="90" x2="290" y2="150"/><line x1="290" y1="150" x2="230" y2="300"/><line x1="290" y1="150" x2="480" y2="110"/>
-<line x1="480" y1="110" x2="650" y2="200"/><line x1="650" y1="200" x2="800" y2="130"/><line x1="230" y1="300" x2="400" y2="370"/>
-<line x1="400" y1="370" x2="600" y2="330"/><line x1="600" y1="330" x2="760" y2="400"/><line x1="480" y1="110" x2="560" y2="290"/>
-<circle cx="110" cy="90" r="2.6"/><circle cx="290" cy="150" r="3"/><circle cx="230" cy="300" r="2.4"/>
-<circle cx="480" cy="110" r="2.8"/><circle cx="650" cy="200" r="2.4"/><circle cx="800" cy="130" r="2.2"/>
-<circle cx="400" cy="370" r="2.6"/><circle cx="600" cy="330" r="2.4"/><circle cx="760" cy="400" r="2.2"/><circle cx="560" cy="290" r="2"/>
-</svg>
+<canvas id="hero-orbit" class="hero-orbit" aria-hidden="true"></canvas>
 <div class="hero-glow"></div>
 <div class="container">
 <div class="hero-content">
 <div class="hero-badge">✦ Technology · Products · AI</div>
-<h1>We build what's next<br>in <span class="grad-text typewriter" id="tw-word">technology</span>.</h1>
+<h1 class="hero-title" data-split>We build what's next<br>in <span class="rotor-wrap"><span class="rotor" id="rotor" data-words="technology,software,AI,automation"><span class="rotor-word grad-text">technology</span></span>.</span></h1>
 <p class="hero-sub">Orvexa Labs builds digital products and helps businesses turn technology, AI and automation into real-world solutions.</p>
 <div class="hero-ctas">
 <a href="#" onclick="showPage('products')" class="btn-liquid">Explore Our Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -790,7 +942,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="service-card">
 <div class="tag tag-primary">Products</div>
 <h3>We build our own technology.</h3>
-<p>We design, build and ship our own digital products — starting with OverCome, an AI-powered behaviour-change companion currently in development.</p>
+<p>We design, build and ship our own digital products — starting with Skalen, an AI-powered behaviour-change companion currently in development.</p>
 <a href="#" onclick="showPage('products')" class="btn btn-primary">See Our Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
 </div>
 <div class="service-card">
@@ -811,10 +963,10 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <h2>We don't just build technology for others.</h2>
 <p>We build our own products, experiment with new ideas, and turn emerging technology into useful experiences.</p>
 </div>
-<div class="product-feature reveal">
+<div class="product-feature">
 <div>
 <div class="product-badge">Orvexa Labs Product</div>
-<h2 style="margin-bottom:16px">OverCome</h2>
+<h2 class="sk-title"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228"></h2>
 <div class="product-status">Currently in development</div>
 <p style="margin-bottom:0">An AI-powered behaviour-change companion designed to help people understand their patterns, navigate difficult moments and regain control of their attention and habits.</p>
 <div class="product-feature-list">
@@ -825,14 +977,18 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="product-feature-item">In-the-moment support</div>
 <div class="product-feature-item">Privacy-conscious architecture</div>
 </div>
-<a href="#" onclick="showPage('products')" class="btn btn-primary">Explore OverCome <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-<div class="built-by">Built by <strong>Orvexa Labs</strong></div>
+<a href="#" onclick="showPage('products')" class="btn btn-primary">Explore Skalen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<div class="built-by"><span class="built-by-mark" aria-hidden="true"></span>Built by <strong>Orvexa Labs</strong></div>
 </div>
-<div class="product-visual">
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar"></div></div>
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar" style="width:70%"></div></div>
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar" style="width:40%"></div></div>
-<div style="position:relative;text-align:center;margin-top:8px"><span style="display:inline-block;background:rgba(108,59,255,0.12);border:1px solid rgba(108,59,255,0.3);border-radius:100px;padding:6px 16px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p3)">Coming Soon</span></div>
+<div class="product-visual sk-visual">
+<div class="sk-grid" aria-hidden="true"></div>
+<div class="sk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="sk-mark" viewBox="0 0 752 650" role="img" aria-label="Skalen logo mark">
+<defs><clipPath id="skClipA"><polygon points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></clipPath>
+<linearGradient id="skSheenA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101C2C" stop-opacity="0"/><stop offset=".5" stop-color="#101C2C" stop-opacity=".3"/><stop offset="1" stop-color="#101C2C" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#skClipA)"><path class="sk-ribbon" pathLength="1" d="M790,59 L247,59 L85,221 L284.7,420.7 L474,231.5 L667,427 L504.4,589.6 L-30,589.6"/><rect class="sk-sheen" x="-320" y="-80" width="240" height="810" fill="url(#skSheenA)"/></g>
+</svg>
+<div class="sk-chip">Coming Soon</div>
 </div>
 </div>
 </div>
@@ -847,12 +1003,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <p>Whether you need to build something new, modernise an existing system or figure out where AI fits into your business, we work with you from idea to implementation.</p>
 </div>
 <div class="build-grid">
-<div class="build-item reveal"><h4>Web Development</h4><p>Business websites, web applications, SaaS platforms, dashboards and API integrations.</p></div>
-<div class="build-item reveal" data-delay="1"><h4>Mobile App Development</h4><p>iOS, Android and cross-platform apps — from MVP to full product.</p></div>
-<div class="build-item reveal" data-delay="2"><h4>AI Integration</h4><p>AI assistants, LLM integration, chat systems and intelligent document processing.</p></div>
-<div class="build-item reveal" data-delay="3"><h4>Business Automation</h4><p>Workflow automation, internal tools, CRM integrations and data processing.</p></div>
-<div class="build-item reveal"><h4>Custom Software</h4><p>Internal platforms, dashboards and digital infrastructure built for how you actually work.</p></div>
-<div class="build-item reveal" data-delay="1"><h4>AI Education &amp; Transformation</h4><p>Seminars, workshops and workflow audits that help your team adopt AI properly.</p></div>
+<div class="build-item"><h4>Web Development</h4><p>Business websites, web applications, SaaS platforms, dashboards and API integrations.</p></div>
+<div class="build-item"><h4>Mobile App Development</h4><p>iOS, Android and cross-platform apps — from MVP to full product.</p></div>
+<div class="build-item"><h4>AI Integration</h4><p>AI assistants, LLM integration, chat systems and intelligent document processing.</p></div>
+<div class="build-item"><h4>Business Automation</h4><p>Workflow automation, internal tools, CRM integrations and data processing.</p></div>
+<div class="build-item"><h4>Custom Software</h4><p>Internal platforms, dashboards and digital infrastructure built for how you actually work.</p></div>
+<div class="build-item"><h4>AI Education &amp; Transformation</h4><p>Seminars, workshops and workflow audits that help your team adopt AI properly.</p></div>
 </div>
 <div style="margin-top:40px;text-align:center">
 <a href="#" onclick="showPage('services')" class="btn btn-secondary">See All Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -868,12 +1024,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <h2>Bring us the problem.<br>We'll help you find the technology.</h2>
 </div>
 <div class="build-grid">
-<div class="build-item reveal"><div class="q">Need a website?</div><div class="a">We build it.</div></div>
-<div class="build-item reveal" data-delay="1"><div class="q">Need a mobile app?</div><div class="a">We build it.</div></div>
-<div class="build-item reveal" data-delay="2"><div class="q">Need AI inside your existing business?</div><div class="a">We integrate it.</div></div>
-<div class="build-item reveal" data-delay="3"><div class="q">Need repetitive work automated?</div><div class="a">We automate it.</div></div>
-<div class="build-item reveal"><div class="q">Need a custom internal platform?</div><div class="a">We build it.</div></div>
-<div class="build-item reveal" data-delay="1"><div class="q">Don't know what you need yet?</div><div class="a">That's exactly what the discovery conversation is for.</div></div>
+<div class="build-item"><div class="q">Need a website?</div><div class="a">We build it.</div></div>
+<div class="build-item"><div class="q">Need a mobile app?</div><div class="a">We build it.</div></div>
+<div class="build-item"><div class="q">Need AI inside your existing business?</div><div class="a">We integrate it.</div></div>
+<div class="build-item"><div class="q">Need repetitive work automated?</div><div class="a">We automate it.</div></div>
+<div class="build-item"><div class="q">Need a custom internal platform?</div><div class="a">We build it.</div></div>
+<div class="build-item"><div class="q">Don't know what you need yet?</div><div class="a">That's exactly what the discovery conversation is for.</div></div>
 </div>
 </div>
 </section>
@@ -887,11 +1043,11 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <p>AI adoption shouldn't start with buying another tool. It should start with understanding where AI can actually create value.</p>
 </div>
 <div class="flow-steps">
-<div class="flow-step reveal"><div class="flow-num">Understand</div><h4>What AI can (and can't) do</h4><p>We help your team understand what AI can and cannot do.</p></div>
-<div class="flow-step reveal" data-delay="1"><div class="flow-num">Identify</div><h4>Where the value is</h4><p>We identify repetitive workflows and processes where AI can create measurable value.</p></div>
-<div class="flow-step reveal" data-delay="2"><div class="flow-num">Educate</div><h4>Practical, not theoretical</h4><p>We deliver seminars and practical workshops tailored to your organisation.</p></div>
-<div class="flow-step reveal" data-delay="3"><div class="flow-num">Automate</div><h4>Put it to work</h4><p>We implement AI-powered workflows and tools.</p></div>
-<div class="flow-step reveal"><div class="flow-num">Improve</div><h4>Keep evolving</h4><p>We monitor, refine and expand the systems as your business evolves.</p></div>
+<div class="flow-step"><div class="flow-num">Understand</div><h4>What AI can (and can't) do</h4><p>We help your team understand what AI can and cannot do.</p></div>
+<div class="flow-step"><div class="flow-num">Identify</div><h4>Where the value is</h4><p>We identify repetitive workflows and processes where AI can create measurable value.</p></div>
+<div class="flow-step"><div class="flow-num">Educate</div><h4>Practical, not theoretical</h4><p>We deliver seminars and practical workshops tailored to your organisation.</p></div>
+<div class="flow-step"><div class="flow-num">Automate</div><h4>Put it to work</h4><p>We implement AI-powered workflows and tools.</p></div>
+<div class="flow-step"><div class="flow-num">Improve</div><h4>Keep evolving</h4><p>We monitor, refine and expand the systems as your business evolves.</p></div>
 </div>
 </div>
 </section>
@@ -905,7 +1061,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <p>A selection of recent client solutions. Click any card to see the live site — or view the full portfolio, including our own products.</p>
 </div>
 <div class="work-grid">
-<div class="work-card fade-in" onclick="window.open('https://sprayartistsleicester.com/','_blank')">
+<div class="work-card" onclick="window.open('https://sprayartistsleicester.com/','_blank')">
 <div class="work-card-img">
 <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Spray Artists Leicester"/>
 <div class="img-overlay"></div><div class="proj-label">SPRAY ARTISTS</div>
@@ -922,7 +1078,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <a class="work-visit" href="https://sprayartistsleicester.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit site ↗</a>
 </div>
 </div>
-<div class="work-card fade-in" onclick="window.open('https://thewaysofsam.vercel.app','_blank')">
+<div class="work-card" onclick="window.open('https://thewaysofsam.vercel.app','_blank')">
 <div class="work-card-img">
 <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700&q=80" alt="The Ways of Sam — Makeup Artist"/>
 <div class="img-overlay"></div><div class="proj-label">WAYS OF SAM</div>
@@ -939,7 +1095,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <a class="work-visit" href="https://thewaysofsam.vercel.app" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit site ↗</a>
 </div>
 </div>
-<div class="work-card fade-in" onclick="window.open('https://luxing-two.vercel.app/','_blank')">
+<div class="work-card" onclick="window.open('https://luxing-two.vercel.app/','_blank')">
 <div class="work-card-img">
 <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700&q=80" alt="Luxing Luxury Jewellery"/>
 <div class="img-overlay"></div><div class="proj-label">LUXING</div>
@@ -972,12 +1128,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <p>A technology consulting process, not a fixed web-agency template — because the right solution isn't always the same shape.</p>
 </div>
 <div class="process-steps-6">
-<div class="process-step fade-in"><div class="num">01</div><h4>Discover</h4><p>Understand your business, users, problem and objectives.</p></div>
-<div class="process-step fade-in"><div class="num">02</div><h4>Strategise</h4><p>Determine whether the right solution is software, AI, automation, or a combination.</p></div>
-<div class="process-step fade-in"><div class="num">03</div><h4>Design</h4><p>Architect the experience, workflow and technical solution.</p></div>
-<div class="process-step fade-in"><div class="num">04</div><h4>Build</h4><p>Develop the product, integration or system.</p></div>
-<div class="process-step fade-in"><div class="num">05</div><h4>Deploy</h4><p>Launch and integrate it into the real environment.</p></div>
-<div class="process-step fade-in"><div class="num">06</div><h4>Improve</h4><p>Measure, learn and continuously improve.</p></div>
+<div class="process-step"><div class="num">01</div><h4>Discover</h4><p>Understand your business, users, problem and objectives.</p></div>
+<div class="process-step"><div class="num">02</div><h4>Strategise</h4><p>Determine whether the right solution is software, AI, automation, or a combination.</p></div>
+<div class="process-step"><div class="num">03</div><h4>Design</h4><p>Architect the experience, workflow and technical solution.</p></div>
+<div class="process-step"><div class="num">04</div><h4>Build</h4><p>Develop the product, integration or system.</p></div>
+<div class="process-step"><div class="num">05</div><h4>Deploy</h4><p>Launch and integrate it into the real environment.</p></div>
+<div class="process-step"><div class="num">06</div><h4>Improve</h4><p>Measure, learn and continuously improve.</p></div>
 </div>
 </div>
 </section>
@@ -1012,12 +1168,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <h2>Where we explore ideas before they become products.</h2>
 </div>
 <div class="lab-grid">
-<div class="lab-card reveal"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h4>Artificial Intelligence</h4><p>Exploring how modern AI capabilities can solve real, everyday problems.</p></div>
-<div class="lab-card reveal" data-delay="1"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h4>Automation</h4><p>Designing systems that remove repetitive work from people's days.</p></div>
-<div class="lab-card reveal" data-delay="2"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Cybersecurity</h4><p>Building technology that's secure and privacy-conscious by design.</p></div>
-<div class="lab-card reveal" data-delay="3"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h4>Software Engineering</h4><p>Sharpening how we architect, ship and maintain digital products.</p></div>
-<div class="lab-card reveal"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Emerging Technologies</h4><p>Tracking what's next and figuring out where it becomes useful.</p></div>
-<div class="lab-card reveal" data-delay="1"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><h4>Human-Computer Interaction</h4><p>Designing experiences that feel natural, not just functional.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h4>Artificial Intelligence</h4><p>Exploring how modern AI capabilities can solve real, everyday problems.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><h4>Automation</h4><p>Designing systems that remove repetitive work from people's days.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Cybersecurity</h4><p>Building technology that's secure and privacy-conscious by design.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h4>Software Engineering</h4><p>Sharpening how we architect, ship and maintain digital products.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Emerging Technologies</h4><p>Tracking what's next and figuring out where it becomes useful.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><h4>Human-Computer Interaction</h4><p>Designing experiences that feel natural, not just functional.</p></div>
 </div>
 </div>
 </section>
@@ -1026,13 +1182,13 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <section style="padding:60px 0;background:var(--surface)">
 <div class="container">
 <div class="stats-strip">
-  <div class="stat-item reveal"><div class="stat-num grad-text">Building</div><div class="stat-label">Digital products &amp; business technology</div></div>
+  <div class="stat-item"><div class="stat-num grad-text">Building</div><div class="stat-label">Digital products &amp; business technology</div></div>
   <div class="stat-sep"></div>
-  <div class="stat-item reveal" data-delay="1"><div class="stat-num grad-text">Focused On</div><div class="stat-label">AI · Automation · Software</div></div>
+  <div class="stat-item"><div class="stat-num grad-text">Focused On</div><div class="stat-label">AI · Automation · Software</div></div>
   <div class="stat-sep"></div>
-  <div class="stat-item reveal" data-delay="2"><div class="stat-num grad-text">Based In</div><div class="stat-label">UK · Cameroon</div></div>
+  <div class="stat-item"><div class="stat-num grad-text">Based In</div><div class="stat-label">UK · Cameroon</div></div>
   <div class="stat-sep"></div>
-  <div class="stat-item reveal" data-delay="3"><div class="stat-num grad-text">Vision</div><div class="stat-label">Technology built for what comes next</div></div>
+  <div class="stat-item"><div class="stat-num grad-text">Vision</div><div class="stat-label">Technology built for what comes next</div></div>
 </div>
 </div>
 </section>
@@ -1046,9 +1202,9 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <p>AI is changing the way organisations work. We help teams understand the technology, identify practical opportunities and begin using AI responsibly in their everyday workflows.</p>
 </div>
 <div class="seminar-grid">
-<div class="seminar-card reveal"><div class="num">01</div><h4>AI Awareness Seminars</h4><p>For employees and leadership teams who need to understand the AI landscape.</p></div>
-<div class="seminar-card reveal" data-delay="1"><div class="num">02</div><h4>Practical AI Workshops</h4><p>Hands-on sessions showing teams how AI can improve real workflows.</p></div>
-<div class="seminar-card reveal" data-delay="2"><div class="num">03</div><h4>AI Workflow Audits</h4><p>We examine repetitive processes and identify opportunities for automation.</p></div>
+<div class="seminar-card"><div class="num">01</div><h4>AI Awareness Seminars</h4><p>For employees and leadership teams who need to understand the AI landscape.</p></div>
+<div class="seminar-card"><div class="num">02</div><h4>Practical AI Workshops</h4><p>Hands-on sessions showing teams how AI can improve real workflows.</p></div>
+<div class="seminar-card"><div class="num">03</div><h4>AI Workflow Audits</h4><p>We examine repetitive processes and identify opportunities for automation.</p></div>
 </div>
 <div style="margin-top:40px">
 <a href="#" onclick="showPage('contact')" class="btn btn-primary">Talk to Us About an AI Session <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -1083,14 +1239,14 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 </div>
 <div class="container-sm" style="padding:0">
 <div class="faq-list">
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What does Orvexa Labs actually do?<span class="icon">+</span></div><div class="faq-a">We're a technology company. We build our own digital products, like OverCome, and we help other businesses build software, integrate AI, and automate their workflows.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is OverCome available to use right now?<span class="icon">+</span></div><div class="faq-a">Not yet. OverCome is currently in development. We'll share more as it gets closer to release — for now you can follow its progress on the Products page.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you only work with businesses?<span class="icon">+</span></div><div class="faq-a">Most of our service work is with businesses, but we're always open to interesting projects and conversations — reach out and tell us what you're building.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if I don't know exactly what technology I need?<span class="icon">+</span></div><div class="faq-a">That's normal, and exactly what the discovery call is for. We start with your problem, not a pre-built package, and help you figure out whether the right answer is a website, an app, AI, automation, or something else entirely.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do I own what you build for me?<span class="icon">+</span></div><div class="faq-a">Yes. Once a project is paid in full, all code, design files and assets transfer to you. No lock-in.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">We've never used AI in our business — where do we start?<span class="icon">+</span></div><div class="faq-a">Usually with an AI awareness seminar or a workflow audit. We help you understand what's realistic before recommending anything to build.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What's the difference between a project and an AI workshop?<span class="icon">+</span></div><div class="faq-a">A project is something we build for you. A workshop or seminar is us teaching your team how to think about and use AI — the two often work well together.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing support after launch?<span class="icon">+</span></div><div class="faq-a">Yes. We offer optional support arrangements that cover updates, monitoring and improvements after launch — details are worked out during scoping.</div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What does Orvexa Labs actually do?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">We're a technology company. We build our own digital products, like Skalen, and we help other businesses build software, integrate AI, and automate their workflows.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is Skalen available to use right now?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Not yet. Skalen is currently in development. We'll share more as it gets closer to release — for now you can follow its progress on the Products page.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you only work with businesses?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Most of our service work is with businesses, but we're always open to interesting projects and conversations — reach out and tell us what you're building.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if I don't know exactly what technology I need?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">That's normal, and exactly what the discovery call is for. We start with your problem, not a pre-built package, and help you figure out whether the right answer is a website, an app, AI, automation, or something else entirely.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do I own what you build for me?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Yes. Once a project is paid in full, all code, design files and assets transfer to you. No lock-in.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">We've never used AI in our business — where do we start?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Usually with an AI awareness seminar or a workflow audit. We help you understand what's realistic before recommending anything to build.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What's the difference between a project and an AI workshop?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">A project is something we build for you. A workshop or seminar is us teaching your team how to think about and use AI — the two often work well together.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing support after launch?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Yes. We offer optional support arrangements that cover updates, monitoring and improvements after launch — details are worked out during scoping.</div></div></div>
 </div>
 </div>
 </div>
@@ -1119,12 +1275,12 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="container">
 <div class="section-label">Products</div>
 <h1 style="margin-bottom:16px">What we're <span class="grad-text">building</span>.</h1>
-<p style="font-size:1.1rem;max-width:560px;margin-bottom:20px">Orvexa Labs builds its own technology alongside the work we do for clients. OverCome is the first product carrying that vision.</p>
+<p style="font-size:1.1rem;max-width:560px;margin-bottom:20px">Orvexa Labs builds its own technology alongside the work we do for clients. Skalen is the first product carrying that vision.</p>
 
-<div class="product-feature reveal" style="margin-top:40px">
+<div class="product-feature" style="margin-top:40px">
 <div>
 <div class="product-badge">Orvexa Labs Product</div>
-<h2 style="margin-bottom:16px">OverCome</h2>
+<h2 class="sk-title"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228"></h2>
 <div class="product-status">Currently in development</div>
 <p style="margin-bottom:0">An AI-powered behaviour-change companion designed to help people understand their patterns, navigate difficult moments and regain control of their attention and habits.</p>
 <div class="product-feature-list">
@@ -1136,24 +1292,28 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="product-feature-item">Privacy-conscious architecture</div>
 </div>
 <a href="#" onclick="showPage('contact')" class="btn btn-primary">Get Notified at Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-<div class="built-by">Built by <strong>Orvexa Labs</strong></div>
+<div class="built-by"><span class="built-by-mark" aria-hidden="true"></span>Built by <strong>Orvexa Labs</strong></div>
 </div>
-<div class="product-visual">
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar"></div></div>
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar" style="width:70%"></div></div>
-<div class="product-visual-row"><div class="product-visual-dot"></div><div class="product-visual-bar" style="width:40%"></div></div>
-<div style="position:relative;text-align:center;margin-top:8px"><span style="display:inline-block;background:rgba(108,59,255,0.12);border:1px solid rgba(108,59,255,0.3);border-radius:100px;padding:6px 16px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p3)">Coming Soon</span></div>
+<div class="product-visual sk-visual">
+<div class="sk-grid" aria-hidden="true"></div>
+<div class="sk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="sk-mark" viewBox="0 0 752 650" role="img" aria-label="Skalen logo mark">
+<defs><clipPath id="skClipB"><polygon points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></clipPath>
+<linearGradient id="skSheenB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101C2C" stop-opacity="0"/><stop offset=".5" stop-color="#101C2C" stop-opacity=".3"/><stop offset="1" stop-color="#101C2C" stop-opacity="0"/></linearGradient></defs>
+<g clip-path="url(#skClipB)"><path class="sk-ribbon" pathLength="1" d="M790,59 L247,59 L85,221 L284.7,420.7 L474,231.5 L667,427 L504.4,589.6 L-30,589.6"/><rect class="sk-sheen" x="-320" y="-80" width="240" height="810" fill="url(#skSheenB)"/></g>
+</svg>
+<div class="sk-chip">Coming Soon</div>
 </div>
 </div>
 
 <div style="margin-top:48px;padding:32px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r)">
 <h4 style="margin-bottom:10px">Our product philosophy</h4>
-<p style="font-size:.92rem;margin-bottom:0">OverCome isn't designed to be a streak counter. Streaks are easy to build and easy to break — and breaking one is often what sends people further into the behaviour they're trying to change. Instead, the MVP is built around the moment that actually matters: the immediate craving. That's where AI coaching, journaling and in-the-moment support are focused first — helping someone get through the next five minutes, not just count the days.</p>
+<p style="font-size:.92rem;margin-bottom:0">Skalen isn't designed to be a streak counter. Streaks are easy to build and easy to break — and breaking one is often what sends people further into the behaviour they're trying to change. Instead, the MVP is built around the moment that actually matters: the immediate craving. That's where AI coaching, journaling and in-the-moment support are focused first — helping someone get through the next five minutes, not just count the days.</p>
 </div>
 
 <div style="margin-top:60px;text-align:center;padding-bottom:40px">
 <h3 style="margin-bottom:12px">More products are on the way.</h3>
-<p style="max-width:480px;margin:0 auto 24px">OverCome is the first product to come out of <a href="#" onclick="goHome('lab')" style="color:var(--p3)">The Lab</a> — our space for exploring AI, automation, cybersecurity and emerging technology before it becomes a product.</p>
+<p style="max-width:480px;margin:0 auto 24px">Skalen is the first product to come out of <a href="#" onclick="goHome('lab')" style="color:var(--p3)">The Lab</a> — our space for exploring AI, automation, cybersecurity and emerging technology before it becomes a product.</p>
 <a href="#" onclick="goHome('lab')" class="btn btn-secondary">Visit The Lab →</a>
 </div>
 </div>
@@ -1213,7 +1373,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="service-detail-header">
 <div>
 <h2 style="margin-bottom:16px">Native &amp; cross-platform apps.</h2>
-<p style="margin-bottom:20px">We build mobile apps — from early MVPs to fully-featured products — with the same product thinking behind our own app, OverCome.</p>
+<p style="margin-bottom:20px">We build mobile apps — from early MVPs to fully-featured products — with the same product thinking behind our own app, Skalen.</p>
 <p>We work with you from prototype through to a real, working app in people's hands.</p>
 </div>
 <div>
@@ -1410,8 +1570,8 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="work-split-label"><h3>Orvexa Products</h3><div class="line"></div></div>
 <div class="work-grid" style="margin-bottom:60px">
 <div class="work-card" onclick="showPage('products')">
-<div class="work-card-img"><div class="mock">OverCome</div></div>
-<div class="work-card-body"><div class="work-tag">Orvexa Labs Product</div><h4>OverCome — AI Behaviour-Change Companion</h4><p>An AI-powered companion helping people regain control of their attention, habits and behaviour. Currently in development.</p><div class="work-metrics"><div class="metric"><span>AI</span><small>Coaching</small></div><div class="metric"><span>Private</span><small>By design</small></div><div class="metric"><span>Soon</span><small>Coming</small></div></div><a class="work-visit" href="#" onclick="event.stopPropagation();showPage('products')">Explore OverCome ↗</a></div>
+<div class="work-card-img"><div class="mock mock-skalen"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228" loading="lazy"></div></div>
+<div class="work-card-body"><div class="work-tag">Orvexa Labs Product</div><h4>Skalen — AI Behaviour-Change Companion</h4><p>An AI-powered companion helping people regain control of their attention, habits and behaviour. Currently in development.</p><div class="work-metrics"><div class="metric"><span>AI</span><small>Coaching</small></div><div class="metric"><span>Private</span><small>By design</small></div><div class="metric"><span>Soon</span><small>Coming</small></div></div><a class="work-visit" href="#" onclick="event.stopPropagation();showPage('products')">Explore Skalen ↗</a></div>
 </div>
 </div>
 
@@ -1519,40 +1679,40 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="section-title center">
 <div class="section-label" style="justify-content:center">The Team</div>
 <h2>A lean founding team.</h2>
-<p>Scoped to what the OverCome MVP actually needs to reach a validated beta — not a moment bigger.</p>
+<p>Scoped to what the Skalen MVP actually needs to reach a validated beta — not a moment bigger.</p>
 </div>
 <div class="team-grid">
-<div class="team-card reveal">
+<div class="team-card">
 <div class="team-photo"><span class="initials">IM</span><img src="team/ceo.jpg" alt="Isaac Mvodo" onerror="this.style.display='none'"></div>
 <div class="team-role">CEO / Founder</div>
 <h4 class="team-name">Isaac Mvodo</h4>
 <p class="team-desc">Owns vision, strategy, roadmap, hiring, partnerships and the final call.</p>
 </div>
-<div class="team-card reveal" data-delay="1">
+<div class="team-card">
 <div class="team-photo"><span class="initials">EB</span><img src="team/product-manager.jpg" alt="Emeraude Banga" onerror="this.style.display='none'"></div>
 <div class="team-role">Founding Product Manager</div>
 <h4 class="team-name">Emeraude Banga</h4>
 <p class="team-desc">Turns ideas into requirements, writes the PRDs, manages the backlog and sprints, and represents the user in every decision.</p>
 </div>
-<div class="team-card reveal" data-delay="2">
+<div class="team-card">
 <div class="team-photo"><span class="initials">SF</span><img src="team/designer.jpg" alt="Steve Fombad" onerror="this.style.display='none'"></div>
 <div class="team-role">Product Designer</div>
 <h4 class="team-name">Steve Fombad</h4>
 <p class="team-desc">Owns UX research, UI, branding, prototypes and the design system behind everything Orvexa builds.</p>
 </div>
-<div class="team-card reveal">
+<div class="team-card">
 <div class="team-photo"><span class="initials">RB</span><img src="team/mobile-engineer.jpg" alt="Romell Boh" onerror="this.style.display='none'"></div>
 <div class="team-role">React Native Engineer</div>
 <h4 class="team-name">Romell Boh</h4>
 <p class="team-desc">Builds the mobile app — navigation, authentication, components and Firebase integration.</p>
 </div>
-<div class="team-card reveal" data-delay="1">
+<div class="team-card">
 <div class="team-photo"><span class="initials">RT</span><img src="team/backend-engineer.jpg" alt="Ramsey Tebuk" onerror="this.style.display='none'"></div>
 <div class="team-role">Backend &amp; Data Engineer</div>
 <h4 class="team-name">Ramsey Tebuk</h4>
 <p class="team-desc">Builds the Firebase backend, Cloud Functions, APIs and analytics — and keeps the architecture AI-ready for what comes next.</p>
 </div>
-<div class="team-card reveal" data-delay="2">
+<div class="team-card">
 <div class="team-photo"><span class="initials">DD</span><img src="team/security-lead.jpg" alt="Daham Dulmina" onerror="this.style.display='none'"></div>
 <div class="team-role">Security Lead</div>
 <h4 class="team-name">Daham Dulmina</h4>
@@ -1560,7 +1720,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 </div>
 </div>
 <div class="team-grid" style="grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto">
-<div class="team-card reveal">
+<div class="team-card">
 <div class="team-photo"><span class="initials">NF</span><img src="team/clinical-advisor.jpg" alt="Dr. Naomi Fru" onerror="this.style.display='none'"></div>
 <div class="team-role">Clinical / Behavioural Advisor</div>
 <h4 class="team-name">Dr. Naomi Fru</h4>
@@ -1748,7 +1908,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 
 <div class="blog-card" onclick="showPage('blog-post-6')">
 <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80" alt="Product development whiteboard"/></div>
-<div class="blog-card-body"><div class="blog-meta"><span class="blog-cat">Product Development</span><span>·</span><span>5 min read</span></div><h3>From idea to MVP: how technology products should actually be built</h3><p>The thinking behind how we approach OverCome — and how we'd approach your product idea, too.</p></div></div>
+<div class="blog-card-body"><div class="blog-meta"><span class="blog-cat">Product Development</span><span>·</span><span>5 min read</span></div><h3>From idea to MVP: how technology products should actually be built</h3><p>The thinking behind how we approach Skalen — and how we'd approach your product idea, too.</p></div></div>
 </div>
 </div>
 <section style="padding-bottom:100px">
@@ -1853,18 +2013,18 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="legal-content" style="font-size:.97rem;line-height:1.85">
 <p>It's easy to bolt an AI feature onto a product and call it innovation. It's harder — and more important — to think carefully about what that feature actually does to the person using it.</p>
 <h2>Be honest about what the product is, and isn't</h2>
-<p>This is something we think about directly with OverCome, our own AI-powered behaviour-change companion. It's designed to help people understand their patterns and get through difficult moments — it is not, and doesn't claim to be, a medical or therapeutic tool. Being precise about that distinction matters more than sounding impressive.</p>
+<p>This is something we think about directly with Skalen, our own AI-powered behaviour-change companion. It's designed to help people understand their patterns and get through difficult moments — it is not, and doesn't claim to be, a medical or therapeutic tool. Being precise about that distinction matters more than sounding impressive.</p>
 <h2>Design for the moment that matters</h2>
-<p>A lot of behaviour-change products default to gamification — streaks, badges, counters. We've chosen a different starting point for OverCome's MVP: the immediate craving. Streaks are easy to build and just as easy to break, and breaking one often pushes someone further into the behaviour they're trying to change. Support that shows up in the actual difficult moment tends to matter more than a number going up.</p>
+<p>A lot of behaviour-change products default to gamification — streaks, badges, counters. We've chosen a different starting point for Skalen's MVP: the immediate craving. Streaks are easy to build and just as easy to break, and breaking one often pushes someone further into the behaviour they're trying to change. Support that shows up in the actual difficult moment tends to matter more than a number going up.</p>
 <h2>Privacy has to be architecture, not a policy page</h2>
 <p>When a product deals with something personal, privacy-conscious design needs to be a decision made at the data-model level, not a promise made in a privacy policy afterward.</p>
 <h2>Ship less, and be clear about what's next</h2>
 <p>Calling something "in development" instead of overselling it as finished isn't a weakness — it's what lets you build the next version based on what's actually true, not what sounded good in the pitch.</p>
 </div>
 <div style="margin-top:48px;padding:32px;background:var(--surface);border:1px solid rgba(108,59,255,0.2);border-radius:var(--r);text-align:center">
-<h3 style="margin-bottom:8px">Curious about OverCome?</h3>
+<h3 style="margin-bottom:8px">Curious about Skalen?</h3>
 <p style="margin-bottom:24px">See where the product is headed and what we're building next.</p>
-<a href="#" onclick="showPage('products')" class="btn btn-primary">Explore OverCome <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="#" onclick="showPage('products')" class="btn btn-primary">Explore Skalen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
 </div>
 </div></div>
 </div>
@@ -1901,9 +2061,9 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <h1 style="font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px">From idea to MVP: how technology products should actually be built</h1>
 <div style="height:360px;border-radius:var(--r);margin-bottom:40px;overflow:hidden"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&q=80" alt="Product development whiteboard" style="width:100%;height:100%;object-fit:cover"/></div>
 <div class="legal-content" style="font-size:.97rem;line-height:1.85">
-<p>Most early-stage products fail not because the idea was bad, but because the MVP tried to do too much. This is the thinking we apply to our own product, OverCome, and to any product work we take on.</p>
+<p>Most early-stage products fail not because the idea was bad, but because the MVP tried to do too much. This is the thinking we apply to our own product, Skalen, and to any product work we take on.</p>
 <h2>Find the one moment that matters most</h2>
-<p>Every product idea has dozens of features that feel necessary. Almost none of them are, at first. The job at MVP stage is finding the single moment where your product needs to prove its value — for OverCome, that's the immediate craving, not the long-term habit tracker.</p>
+<p>Every product idea has dozens of features that feel necessary. Almost none of them are, at first. The job at MVP stage is finding the single moment where your product needs to prove its value — for Skalen, that's the immediate craving, not the long-term habit tracker.</p>
 <h2>Design around that moment, not around the feature list</h2>
 <p>Once you know the moment that matters, most feature decisions become easier: does this help someone in that exact moment, or is it something that can wait for version two?</p>
 <h2>Build it like it has to work, not like it has to impress</h2>
@@ -1956,7 +2116,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <h2>Payment</h2>
 <p>Projects require a deposit (typically 50%) before work begins. The remaining balance is due upon project completion and prior to final delivery. Rush fees may apply for expedited timelines.</p>
 <h2>Intellectual property</h2>
-<p>Upon receipt of full payment, all design files, code, and assets created for your project transfer to you as the client. We retain the right to display work in our portfolio unless a confidentiality agreement is in place. Orvexa Labs' own products, including OverCome, remain the intellectual property of Orvexa Labs.</p>
+<p>Upon receipt of full payment, all design files, code, and assets created for your project transfer to you as the client. We retain the right to display work in our portfolio unless a confidentiality agreement is in place. Orvexa Labs' own products, including Skalen, remain the intellectual property of Orvexa Labs.</p>
 <h2>Revisions</h2>
 <p>The number of included revision rounds is specified in each project proposal. Additional revisions beyond the included rounds are charged at our standard hourly rate.</p>
 <h2>Limitation of liability</h2>
@@ -1973,7 +2133,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 <div class="container">
 <div class="footer-inner">
 <div class="footer-brand">
-<a class="nav-logo" href="#" onclick="showPage('home')"><span>Orvexa</span> Labs</a>
+<a class="brand brand--footer" href="#" onclick="showPage('home')" aria-label="Orvexa Labs — home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-rule" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"><span class="brand-name">ORVEXA</span><span class="brand-sub">LABS</span></span></a>
 <p>Orvexa Labs builds digital products and helps businesses turn technology, AI and automation into real-world solutions.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <a href="tel:+447405092285" style="font-size:.82rem;color:var(--text3)">+44 7405 092285</a>
@@ -1983,7 +2143,7 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 </div>
 <div class="footer-col">
 <h5>Products</h5>
-<a href="#" onclick="showPage('products')">OverCome</a>
+<a href="#" onclick="showPage('products')">Skalen</a>
 <a href="#" onclick="showPage('products')">Our Products</a>
 <a href="#" onclick="goHome('lab')">The Lab</a>
 </div>
@@ -2024,28 +2184,49 @@ body::after{content:'';position:fixed;inset:0;background-image:url("data:image/s
 
 <script>
 // ── PAGE ROUTING ──
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active','fade-enter'));
-  const target = document.getElementById('page-' + id);
-  if (target) {
-    target.classList.add('active');
-    requestAnimationFrame(() => target.classList.add('fade-enter'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+// Outgoing page fades, the new one rises in and its reveals are re-armed.
+let pageSwap = 0;
+function showPage(id, after) {
+  const target  = document.getElementById('page-' + id);
+  const current = document.querySelector('.page.active');
   document.getElementById('navLinks').classList.remove('open');
   document.getElementById('mobileToggle').classList.remove('open');
+  if (!target) return;
   document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
     a.classList.toggle('active', a.dataset.page === id);
   });
+  if (target === current) {
+    if (after) after(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const token = ++pageSwap;
+  const swap = () => {
+    if (token !== pageSwap) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    target.classList.add('active');
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = '';
+    navEl.classList.remove('nav-hidden');
+    Motion.arm(target);
+    if (!RM && target.animate) target.animate([{ opacity: 0, transform: 'translate3d(0,16px,0)' }, { opacity: 1, transform: 'none' }], { duration: 550, easing: EASE_OUT });
+    if (after) after();
+  };
+  if (RM || !current || !current.animate) { swap(); return; }
+  // timer-driven so navigation never waits on an animation callback
+  const out = current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' });
+  setTimeout(() => { swap(); out.cancel(); }, 180);
 }
 
 // ── NAV: JUMP TO HOME + SCROLL TO ANCHOR (e.g. The Lab) ──
 function goHome(anchorId) {
-  showPage('home');
-  setTimeout(() => {
-    const el = document.getElementById(anchorId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 80);
+  showPage('home', () => {
+    setTimeout(() => {
+      const el = document.getElementById(anchorId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  });
 }
 
 // ── MOBILE NAV ──
@@ -2074,7 +2255,7 @@ function filterWork(btn, cat) {
       const delay = idx * 0.06;
       card.style.animation = 'none';
       requestAnimationFrame(() => {
-        card.style.animation = `cardFilterIn .4s cubic-bezier(0.16,1,0.3,1) ${delay}s both`;
+        card.style.animation = `cardFilterIn .4s cubic-bezier(0.16,1,0.3,1) ${delay}s backwards`;
       });
       idx++;
     } else {
@@ -2149,53 +2330,216 @@ async function submitForm() {
   }
 }
 
-// ── SCROLL: progress bar + nav + back-to-top + fade-ins ──
-function observeFadeIns() {
-  document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
-    if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
-  });
-}
+// ════════════════════════════════
+//  MOTION ENGINE
+// ════════════════════════════════
+const RM   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const EASE_OUT = 'cubic-bezier(0.16,1,0.3,1)';
+const EASE_IO  = 'cubic-bezier(0.65,0,0.35,1)';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const navEl = document.getElementById('nav');
+const navLinksEl = document.getElementById('navLinks');
 
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  const total    = document.body.scrollHeight - window.innerHeight;
-  document.getElementById('progress-bar').style.width = (scrolled / total * 100) + '%';
-  document.getElementById('nav').classList.toggle('scrolled', scrolled > 40);
-  document.getElementById('back-to-top').classList.toggle('show', scrolled > 400);
-  observeFadeIns();
-}, { passive: true });
+// ── SCROLL REVEALS + SPLIT HEADLINES ──
+// Elements are hidden up front, then revealed (staggered in reading order) as they
+// enter the viewport. Re-armed whenever a page is shown so every page gets an entrance.
+const Motion = (() => {
+  const SPLIT = '.page h1, .section-title h2, .cta-block h2, .why-us-layout h2, .contact-info h2';
+  const UP    = '.section-label, .section-title > p, .page > div > .container > p, .about-hero p, .work-split-label, .filter-tabs, .footer-brand, .footer-col, .footer-bottom';
+  const CARD  = '.service-card, .build-item, .flow-step, .work-card, .process-step, .why-item, .lab-card, .stat-item, .seminar-card, .testi-card, .faq-item, .pricing-card, .blog-card, .affect-item, .deliverable, .service-detail-header, .contact-detail, .expect-item, .value-item, .team-card, .product-feature, .cta-block, .contact-form, .cal-placeholder';
+  const FLAG  = '.sk-visual';
+  const KEYS = {
+    up:   [{ opacity: 0, transform: 'translate3d(0,26px,0)' }, { opacity: 1, transform: 'none' }],
+    card: [{ opacity: 0, transform: 'translate3d(0,36px,0) scale(.975)' }, { opacity: 1, transform: 'none' }]
+  };
+  let started = false, io = null, ioFlag = null;
 
-function hideLoader() { document.getElementById('loader').classList.add('hidden'); }
-window.addEventListener('load', () => { setTimeout(hideLoader, 900); setTimeout(observeFadeIns, 100); });
-setTimeout(hideLoader, 4000);
-
-document.querySelectorAll('.fade-in').forEach((el, i) => {
-  el.style.transitionDelay = (i * 0.08) + 's';
-});
-
-// ── TYPEWRITER ──
-(function() {
-  const words = ['technology','software','AI','automation'];
-  let wi = 0, ci = 0, deleting = false;
-  const el = document.getElementById('tw-word');
-  if (!el) return;
-  function tick() {
-    const w = words[wi];
-    if (!deleting) {
-      el.textContent = w.slice(0, ++ci);
-      if (ci === w.length) { deleting = true; setTimeout(tick, 2200); return; }
-    } else {
-      el.textContent = w.slice(0, --ci);
-      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+  function split(el) {
+    if (el.__split) return;
+    el.__split = true;
+    el.setAttribute('data-split', '');
+    if (!el.hasAttribute('aria-label')) {
+      const t = el.cloneNode(true);
+      t.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+      el.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim());
     }
-    setTimeout(tick, deleting ? 60 : 110);
+    let i = 0;
+    const unit = () => {
+      const w = document.createElement('span'), wi = document.createElement('span');
+      w.className = 'w'; wi.className = 'wi'; wi.style.setProperty('--i', i++);
+      w.appendChild(wi);
+      return [w, wi];
+    };
+    Array.from(el.childNodes).forEach(node => {
+      if (node.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const [w, wi] = unit();
+          wi.textContent = part;
+          frag.appendChild(w);
+        });
+        el.replaceChild(frag, node);
+      } else if (node.nodeType === 1 && node.tagName !== 'BR') {
+        const [w, wi] = unit();
+        el.replaceChild(w, node);
+        wi.appendChild(node);
+      }
+    });
   }
-  setTimeout(tick, 1800);
+
+  function reveal(el, delay) {
+    const kind = el.__rv;
+    el.classList.remove('rv');
+    el.classList.add('is-in');
+    if (kind === 'split') { el.style.setProperty('--d', (delay + (el.classList.contains('hero-title') ? 150 : 0)) + 'ms'); return; }
+    if (kind === 'flag' || RM || !el.animate) return;
+    el.animate(KEYS[kind], { duration: kind === 'card' ? 1000 : 900, delay, easing: EASE_OUT, fill: 'backwards' });
+  }
+
+  function onIntersect(entries) {
+    entries
+      .filter(e => e.isIntersecting)
+      .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+      .forEach((e, i) => { (e.target.__rv === 'flag' ? ioFlag : io).unobserve(e.target); reveal(e.target, Math.min(i, 8) * 70); });
+  }
+
+  function arm(root) {
+    [[SPLIT, 'split'], [UP, 'up'], [CARD, 'card'], [FLAG, 'flag']].forEach(([sel, kind]) => {
+      root.querySelectorAll(sel).forEach(el => {
+        if (kind === 'split') split(el);
+        el.__rv = kind;
+        el.classList.remove('is-in');
+        if ((kind === 'up' || kind === 'card') && !RM) el.classList.add('rv');
+        if (started) watch(el);
+      });
+    });
+  }
+
+  function watch(el) {
+    if (!io) { reveal(el, 0); return; }
+    (el.__rv === 'flag' ? ioFlag : io).observe(el);
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(onIntersect, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      ioFlag = new IntersectionObserver(onIntersect, { threshold: 0.45 });
+    }
+    document.querySelectorAll([SPLIT, UP, CARD, FLAG].join(',')).forEach(watch);
+  }
+
+  return { arm, start };
+})();
+Motion.arm(document);
+
+// ── INTRO: logo assembles, then an iris opens onto the page ──
+(function() {
+  const loader = document.getElementById('loader');
+  const quick = RM || document.documentElement.classList.contains('quick');
+  const MIN = quick ? 350 : 1750, MAX = 3800, t0 = performance.now();
+  let done = false, fontsReady = !(document.fonts && document.fonts.ready);
+
+  function finish() {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('orvx-seen', '1'); } catch (e) {}
+    document.body.classList.add('loaded');
+    Motion.start();
+    if (RM || !loader.animate) { loader.classList.add('hidden'); return; }
+    loader.classList.add('iris');
+    const R = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 180, D = 950, s = performance.now();
+    (function step(now) {
+      const p = clamp((now - s) / D, 0, 1);
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      loader.style.setProperty('--iris', (e * R).toFixed(1) + 'px');
+      if (p < 1) requestAnimationFrame(step); else loader.classList.add('hidden');
+    })(s);
+    setTimeout(() => loader.classList.add('hidden'), D + 600);
+  }
+  const tryFinish = () => { if (fontsReady && performance.now() - t0 >= MIN) finish(); };
+  if (!fontsReady) document.fonts.ready.then(() => { fontsReady = true; tryFinish(); });
+  setTimeout(tryFinish, MIN);
+  setTimeout(finish, MAX);
 })();
 
-// ════════════════════════════════
-//  PREMIUM ANIMATION ENGINE
-// ════════════════════════════════
+// ── SCROLL: progress bar + nav + back-to-top + hero parallax ──
+(function() {
+  const bar = document.getElementById('progress-bar');
+  const btt = document.getElementById('back-to-top');
+  const hero = document.querySelector('.hero');
+  let lastY = window.scrollY, ticking = false;
+
+  function update() {
+    ticking = false;
+    const y = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (total > 0 ? clamp(y / total, 0, 1) : 0) + ')';
+    navEl.classList.toggle('scrolled', y > 40);
+    btt.classList.toggle('show', y > 400);
+    if (!navLinksEl.classList.contains('open')) {
+      if (y <= 320 || y < lastY - 6) navEl.classList.remove('nav-hidden');
+      else if (y > lastY + 6) navEl.classList.add('nav-hidden');
+    }
+    if (Math.abs(y - lastY) > 6) lastY = y;
+    if (hero && !RM) hero.style.setProperty('--sp', clamp(y / 760, 0, 1).toFixed(3));
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// ── NAV: highlight pill glides between links ──
+(function() {
+  if (!FINE) return;
+  const pill = document.createElement('span');
+  pill.className = 'nav-pill';
+  navLinksEl.prepend(pill);
+  navLinksEl.classList.add('has-pill');
+  navLinksEl.querySelectorAll('a:not(.btn)').forEach(a => {
+    a.addEventListener('mouseenter', () => {
+      const fresh = pill.style.opacity !== '1';
+      if (fresh) pill.style.transition = 'opacity .25s ease';
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.height = a.offsetHeight + 'px';
+      pill.style.transform = 'translate3d(' + a.offsetLeft + 'px,' + a.offsetTop + 'px,0)';
+      if (fresh) { pill.offsetWidth; pill.style.transition = ''; }
+      pill.style.opacity = '1';
+    });
+  });
+  navLinksEl.addEventListener('mouseleave', () => { pill.style.opacity = '0'; });
+})();
+
+// ── ROTATING HEADLINE WORD ──
+(function() {
+  const el = document.getElementById('rotor');
+  if (!el) return;
+  const words = (el.dataset.words || '').split(',').filter(Boolean);
+  let idx = 0, cur = el.querySelector('.rotor-word');
+  const fit = () => { el.style.width = cur.offsetWidth + 'px'; };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  if (RM || words.length < 2 || !cur.animate) return;
+
+  function next() {
+    if (document.hidden || !el.offsetParent) return;
+    idx = (idx + 1) % words.length;
+    const old = cur, nu = old.cloneNode(false);
+    nu.textContent = words[idx];
+    el.appendChild(nu);
+    cur = nu;
+    fit();
+    // the old word clears the mask before the new one rises into it
+    old.animate([{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(0,-130%,0)', opacity: 0 }], { duration: 460, easing: 'cubic-bezier(0.55,0,0.9,0.3)', fill: 'forwards' }).onfinish = () => old.remove();
+    nu.animate([{ transform: 'translate3d(0,130%,0)', opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }], { duration: 820, delay: 260, easing: EASE_OUT, fill: 'backwards' });
+  }
+  setTimeout(() => setInterval(next, 2800), 2400);
+})();
 
 // ── AMBIENT ORBS ──
 (function() {
@@ -2205,139 +2549,172 @@ document.querySelectorAll('.fade-in').forEach((el, i) => {
   document.body.prepend(bg);
 })();
 
-// ── CURSOR SPOTLIGHT ──
+// ── CURSOR SPOTLIGHT (eases toward the pointer, sleeps when it arrives) ──
 (function() {
-  if (window.matchMedia('(hover:none)').matches) return;
+  if (!FINE || RM) return;
   const spot = document.createElement('div');
   spot.className = 'cursor-spot';
   document.body.appendChild(spot);
-  let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
-  let cx = tx, cy = ty;
-  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-  (function anim() {
-    cx += (tx - cx) * 0.07;
-    cy += (ty - cy) * 0.07;
+  let tx = window.innerWidth / 2, ty = window.innerHeight / 2, cx = tx, cy = ty, raf = 0;
+  function anim() {
+    cx += (tx - cx) * 0.09;
+    cy += (ty - cy) * 0.09;
     spot.style.left = cx + 'px';
     spot.style.top  = cy + 'px';
-    requestAnimationFrame(anim);
-  })();
-})();
-
-// ── HERO SHADER (WebGL sine-wave — Orvexa purple palette) ──
-(function initShader() {
-  const container = document.getElementById('hero-shader');
-  if (!container) return;
-  if (typeof THREE === 'undefined') { window.addEventListener('load', initShader); return; }
-
-  // RawShaderMaterial requires explicit attribute declaration
-  const vertexShader = `
-    attribute vec3 position;
-    void main() {
-      gl_Position = vec4(position, 1.0);
-    }
-  `;
-
-  // Sine-wave lines with chromatic aberration, remapped to
-  // Orvexa palette: #6C3BFF (108,59,255) · #8B5CF6 · #C084FC
-  const fragmentShader = `
-    precision highp float;
-    uniform vec2  resolution;
-    uniform float time;
-    uniform float xScale;
-    uniform float yScale;
-    uniform float distortion;
-
-    void main() {
-      vec2 p = (gl_FragCoord.xy * 2.0 - resolution) / min(resolution.x, resolution.y);
-
-      float d  = length(p) * distortion;
-      float rx = p.x * (1.0 + d);
-      float gx = p.x;
-      float bx = p.x * (1.0 - d);
-
-      float ir = 0.05 / abs(p.y + sin((rx + time) * xScale) * yScale);
-      float ig = 0.05 / abs(p.y + sin((gx + time) * xScale) * yScale);
-      float ib = 0.05 / abs(p.y + sin((bx + time) * xScale) * yScale);
-
-      // Remap RGB channels to Orvexa purple — low R, minimal G, dominant B
-      float r = ir * 0.44 + ig * 0.14 + ib * 0.30;
-      float g = ig * 0.22 + ir * 0.11 + ib * 0.17;
-      float b = ib * 0.98 + ir * 0.72 + ig * 0.50;
-
-      gl_FragColor = vec4(r, g, b, 1.0);
-    }
-  `;
-
-  const scene    = new THREE.Scene();
-  const camera   = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, -1);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setClearColor(new THREE.Color(0x000000));
-  container.appendChild(renderer.domElement);
-
-  // Full-screen quad (2 triangles)
-  const verts = new Float32Array([
-    -1,-1,0,  1,-1,0,  -1,1,0,
-     1,-1,0, -1, 1,0,   1,1,0
-  ]);
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(verts, 3));
-
-  const uniforms = {
-    resolution:  { value: [0, 0] },
-    time:        { value: 0.0   },
-    xScale:      { value: 1.0   },
-    yScale:      { value: 0.5   },
-    distortion:  { value: 0.06  }
-  };
-
-  const material = new THREE.RawShaderMaterial({
-    vertexShader, fragmentShader, uniforms, side: THREE.DoubleSide
-  });
-
-  scene.add(new THREE.Mesh(geometry, material));
-
-  function resize() {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    renderer.setSize(w, h, false);
-    uniforms.resolution.value = [w * window.devicePixelRatio, h * window.devicePixelRatio];
+    raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) ? requestAnimationFrame(anim) : 0;
   }
-  resize();
-  window.addEventListener('resize', resize);
-
-  (function animate() {
-    requestAnimationFrame(animate);
-    uniforms.time.value += 0.01;
-    renderer.render(scene, camera);
-  })();
+  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(anim); }, { passive: true });
 })();
 
-// ── SCROLL REVEAL (IntersectionObserver) ──
+// ── CARD SPOTLIGHT: border light tracks the pointer ──
 (function() {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const delay = parseInt(entry.target.dataset.delay || '0') * 80;
-      setTimeout(() => entry.target.classList.add('visible'), delay);
-      io.unobserve(entry.target);
-    });
-  }, { threshold: 0.1 });
+  if (!FINE) return;
+  const SPOT = '.build-item, .flow-step, .process-step, .why-item, .lab-card, .seminar-card, .testi-card, .team-card, .blog-card, .work-card, .service-card, .affect-item, .value-item, .pricing-card:not(.featured), .faq-item';
+  document.querySelectorAll(SPOT).forEach(el => el.classList.add('spot'));
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.spot');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+})();
 
-  const selectors = [
-    '.process-step', '.why-item', '.testi-card',
-    '.pricing-card', '.blog-card', '.affect-item', '.deliverable',
-    '.service-detail-header', '.contact-detail', '.expect-item',
-    '.value-item', '.flow-step', '.build-item', '.lab-card', '.seminar-card',
-    '.product-feature', '.team-card', '.stat-item'
-  ];
-  document.querySelectorAll(selectors.join(',')).forEach((el, i) => {
-    el.classList.add('reveal');
-    el.dataset.delay = (i % 4) + 1;
-    io.observe(el);
+// ── SKALEN SHOWCASE: mark and grid drift with the pointer ──
+(function() {
+  if (!FINE || RM) return;
+  document.querySelectorAll('.sk-visual').forEach(v => {
+    v.addEventListener('pointermove', e => {
+      const r = v.getBoundingClientRect();
+      v.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      v.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    v.addEventListener('pointerleave', () => { v.style.setProperty('--px', 0); v.style.setProperty('--py', 0); });
   });
 })();
 
+// ── HERO ORBITAL SYSTEM ──
+// The Orvexa atom, alive: three tilted orbits in 3D, each carrying an electron with a
+// light trail. Leans toward the pointer and sleeps whenever the hero is off screen.
+(function() {
+  const cv = document.getElementById('hero-orbit');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'), hero = cv.closest('.hero');
+  const TAU = Math.PI * 2, N = 108, TRAIL = 44, STEP = 0.027, FOC = 1100;
+  const TILT = 1.18, CT = Math.cos(TILT), ST = Math.sin(TILT);
+  const ORBITS = [
+    { rot: Math.PI / 2,     speed:  0.46, phase: 0.4 },
+    { rot: Math.PI / 6,     speed: -0.36, phase: 2.6 },
+    { rot: Math.PI * 5 / 6, speed:  0.30, phase: 4.4 }
+  ];
+  let w = 0, h = 0, R = 0, cx = 0, cy = 0;
+  let t = 0, last = 0, raf = 0, visible = false, introAt = -1;
+  let tx = 0, ty = 0, px = 0, py = 0;
+  let cax = 1, sax = 0, cay = 1, say = 0, spin = 0;
+  const p = [0, 0, 0, 0], q = [0, 0, 0, 0];
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = w < 720 ? w * 0.6 : Math.min(w * 0.4, h * 0.6, 460);
+    cx = w / 2; cy = Math.min(h * 0.43, 390);
+  }
+  // point on orbit `o` at angle `a` → screen x, y, depth, perspective scale
+  function proj(o, a, out) {
+    const ca = Math.cos(a) * R, sa = Math.sin(a) * R;
+    const y0 = sa * CT, z0 = sa * ST;
+    const r = o.rot + spin, cr = Math.cos(r), sr = Math.sin(r);
+    const x1 = ca * cr - y0 * sr, y1 = ca * sr + y0 * cr;
+    const y2 = y1 * cax - z0 * sax, z2 = y1 * sax + z0 * cax;
+    const x3 = x1 * cay + z2 * say, z3 = -x1 * say + z2 * cay;
+    const f = FOC / (FOC - z3);
+    out[0] = cx + x3 * f; out[1] = cy + y2 * f; out[2] = z3; out[3] = f;
+  }
+  function draw() {
+    const intro = introAt < 0 ? 0 : clamp((t - introAt) / 2.4, 0, 1);
+    const drawn = 1 - Math.pow(1 - intro, 3);
+    const fade = clamp(intro * 3, 0, 1);
+    spin = t * 0.045;
+    const ax = 0.16 * Math.sin(t * 0.21) + py * 0.34, ay = 0.2 * Math.sin(t * 0.16 + 1.3) + px * 0.42;
+    cax = Math.cos(ax); sax = Math.sin(ax); cay = Math.cos(ay); say = Math.sin(ay);
+    ctx.clearRect(0, 0, w, h);
+    if (!fade) return;
+    ctx.lineCap = 'round';
+
+    // nucleus
+    const pulse = 1 + 0.08 * Math.sin(t * 1.4);
+    let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.34 * pulse);
+    g.addColorStop(0, 'rgba(139,92,246,' + (0.2 * fade).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(139,92,246,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.34 * pulse, 0, TAU); ctx.fill();
+
+    for (const o of ORBITS) {
+      const dir = o.speed < 0 ? -1 : 1, head = o.phase + t * o.speed;
+      // orbit path: brighter toward the viewer; sweeps out behind the electron on intro
+      ctx.lineWidth = 1.15;
+      proj(o, 0, p);
+      for (let k = 1; k <= N; k++) {
+        const a = k / N * TAU;
+        proj(o, a, q);
+        let behind = ((head - a) * dir) % TAU; if (behind < 0) behind += TAU;
+        if (behind <= drawn * TAU) {
+          const depth = clamp(q[2] / R * 0.5 + 0.5, 0, 1);
+          ctx.strokeStyle = 'rgba(176,148,255,' + ((0.1 + 0.36 * depth) * fade).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        }
+        p[0] = q[0]; p[1] = q[1];
+      }
+      // electron trail
+      proj(o, head, p);
+      const hx = p[0], hy = p[1], hf = p[3];
+      for (let k = 1; k <= TRAIL; k++) {
+        proj(o, head - dir * k * STEP, q);
+        const life = 1 - k / TRAIL;
+        ctx.strokeStyle = 'rgba(214,196,255,' + (Math.pow(life, 1.7) * 0.9 * fade).toFixed(3) + ')';
+        ctx.lineWidth = (0.5 + 2.4 * life) * q[3];
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        p[0] = q[0]; p[1] = q[1];
+      }
+      // electron: glow + hollow node, as in the mark
+      g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 24 * hf);
+      g.addColorStop(0, 'rgba(192,132,252,' + (0.5 * fade).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(192,132,252,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(hx, hy, 24 * hf, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, hy, 4.4 * hf, 0, TAU);
+      ctx.fillStyle = 'rgba(10,10,24,' + fade.toFixed(3) + ')'; ctx.fill();
+      ctx.lineWidth = 1.7 * hf; ctx.strokeStyle = 'rgba(242,238,255,' + (0.95 * fade).toFixed(3) + ')'; ctx.stroke();
+    }
+  }
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    t += dt;
+    if (introAt < 0 && document.body.classList.contains('loaded')) introAt = t + 0.15;
+    px += (tx - px) * 0.04; py += (ty - py) * 0.04;
+    draw();
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf && visible && !document.hidden && !RM) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  size();
+  window.addEventListener('resize', () => { size(); if (RM) draw(); });
+  if (RM) {
+    // static portrait of the system once the intro has cleared
+    const still = () => { if (!document.body.classList.contains("loaded")) return setTimeout(still, 120); introAt = 0; t = 10; draw(); };
+    still();
+    return;
+  }
+  if (FINE) window.addEventListener('pointermove', e => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
+  document.addEventListener('visibilitychange', wake);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { size(); wake(); } }).observe(hero);
+  } else { visible = true; wake(); }
+})();
 // ── 3D CARD TILT ──
 (function() {
   if (window.matchMedia('(hover:none)').matches) return;
