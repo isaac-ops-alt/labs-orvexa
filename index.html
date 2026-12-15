@@ -812,26 +812,112 @@ html.js .work-split-label.rv .line{transform:scaleX(0)}
 .sk-visual::before{background:radial-gradient(340px circle at calc(50% + var(--px,0) * 60%) calc(46% + var(--py,0) * 60%),rgba(247,245,239,.09),transparent 65%);transition:background .2s}
 .sk-grid{position:absolute;inset:-34px;z-index:-1;background-image:linear-gradient(rgba(247,245,239,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(247,245,239,.055) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 46%,#000 20%,transparent 100%);animation:skGrid 9s linear infinite;transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -14px),0)}
 @keyframes skGrid{to{background-position:34px 34px}}
-.sk-rings{position:absolute;left:50%;top:46%;width:min(46%,210px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
-.sk-rings i{position:absolute;inset:0;border:1px solid rgba(247,245,239,.5);border-radius:14%;opacity:0;transform:rotate(45deg) scale(.55)}
-.sk-visual.is-in .sk-rings i{animation:skRing 5.4s cubic-bezier(.2,.6,.3,1) 1.5s infinite}
-.sk-visual.is-in .sk-rings i:nth-child(2){animation-delay:3.3s}
-.sk-visual.is-in .sk-rings i:nth-child(3){animation-delay:5.1s}
-@keyframes skRing{0%{opacity:0;transform:rotate(45deg) scale(.55)}12%{opacity:.34}100%{opacity:0;transform:rotate(45deg) scale(1.75)}}
-.sk-mark{position:relative;width:min(46%,200px);height:auto;overflow:visible;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));transform:translate3d(calc(var(--px,0) * 16px),calc(var(--py,0) * 16px),0);transition:transform .7s var(--ease-out)}
-.sk-visual.is-in .sk-mark{animation:skFloat 7s ease-in-out 2s infinite}
-@keyframes skFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
-.sk-ribbon{fill:none;stroke:var(--sk-cream);stroke-width:150;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1}
-.sk-visual.is-in .sk-ribbon{animation:skDraw 1.7s var(--ease-io) .25s forwards}
-@keyframes skDraw{to{stroke-dashoffset:0}}
-.sk-sheen{transform:skewX(-24deg);opacity:0}
-.sk-visual.is-in .sk-sheen{animation:skSheen 6.5s var(--ease-io) 2.2s infinite}
-@keyframes skSheen{0%{opacity:.9;transform:translateX(0) skewX(-24deg)}26%,100%{opacity:.9;transform:translateX(1500px) skewX(-24deg)}}
-.sk-chip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;border:1px solid rgba(247,245,239,.22);background:rgba(247,245,239,.06);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sk-cream);white-space:nowrap}
+.sk-chip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;border:1px solid rgba(247,245,239,.22);background:rgba(247,245,239,.06);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sk-cream);white-space:nowrap;z-index:6}
 .sk-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:#ffb454;animation:pulse 2s infinite}
+
+/* Skalen showcase: real screens from the product design, in a phone */
+.sk-showcase{min-height:640px;padding:28px 20px 116px;justify-content:flex-start}
+.sk-halo{position:absolute;left:50%;top:44%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(233,163,107,.22) 0%,rgba(108,59,255,.16) 38%,transparent 68%);filter:blur(6px);z-index:-1;animation:skHalo 9s ease-in-out infinite}
+@keyframes skHalo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.sk-stage{position:relative;width:100%;height:520px;display:grid;place-items:center;perspective:1500px}
+.sk-phone{position:relative;width:236px;padding:8px;border-radius:44px;background:linear-gradient(150deg,#3a4558 0%,#141c29 32%,#0a0f17 62%,#2a3446 100%);box-shadow:inset 0 0 0 1.5px rgba(247,245,239,.16),inset 0 0 0 3px rgba(0,0,0,.55),0 50px 90px -30px rgba(0,0,0,.85),0 30px 120px -40px rgba(233,163,107,.35)}
+.sk-phone::before,.sk-phone::after{content:'';position:absolute;width:3px;border-radius:2px;background:linear-gradient(#3d485c,#1a2230)}
+.sk-phone::before{left:-2px;top:22%;height:13%}
+.sk-phone::after{right:-2px;top:28%;height:18%}
+.sk-screen{position:relative;width:100%;aspect-ratio:390/844;border-radius:36px;overflow:hidden;background:#2b2340;transform:translateZ(0)}
+.sk-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:translate3d(22%,0,0) scale(.97);filter:blur(5px);transition:transform 1s var(--ease-out),opacity .55s ease,filter .8s var(--ease-out)}
+.sk-screen img.is-on{opacity:1;transform:none;filter:none;z-index:1}
+.sk-screen img.is-out{opacity:0;transform:translate3d(-16%,0,0) scale(.97);filter:blur(5px)}
+.sk-screen::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.05) 100%)}
+.sk-island{position:absolute;top:8px;left:50%;width:31%;height:19px;transform:translateX(-50%);border-radius:20px;background:#05080d;z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.sk-main-in{position:relative;z-index:3}
+.sk-main{z-index:3;transform:rotateY(calc(-12deg + var(--px,0) * 14deg)) rotateX(calc(5deg - var(--py,0) * 10deg)) rotateZ(1.5deg);transition:transform .9s var(--ease-out)}
+@keyframes skBob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.sk-back{position:absolute;top:50%;left:50%;width:178px;padding:6px;border-radius:34px;z-index:1;opacity:.5;filter:brightness(.72) saturate(.85)}
+.sk-back .sk-screen{border-radius:28px}
+.sk-back .sk-island{top:6px;height:14px}
+.sk-back-l{transform:translate(calc(-50% - 132px + var(--px,0) * -10px),calc(-50% + 18px)) rotate(-9deg)}
+.sk-back-r{transform:translate(calc(-50% + 132px + var(--px,0) * -10px),calc(-50% + 30px)) rotate(9deg)}
+.sk-float{position:absolute;z-index:5;display:flex;align-items:center;gap:9px;padding:8px 13px 8px 8px;border-radius:14px;background:rgba(16,28,44,.66);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(247,245,239,.16);box-shadow:0 22px 44px -16px rgba(0,0,0,.7);color:var(--sk-cream);line-height:1.25;white-space:nowrap}
+.sk-float b{display:block;font-size:.74rem;font-weight:700;letter-spacing:-.01em}
+.sk-float small{display:block;font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(247,245,239,.6);margin-top:2px}
+.sk-float i{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal}
+.sk-float-a{left:0;top:75%}
+.sk-float-a i{background:var(--sk-cream);color:#101C2C}
+.sk-float-a svg{width:15px;height:auto}
+.sk-float-b{right:0;top:28%}
+.sk-float-b i{background:#2b2340;box-shadow:inset 0 0 0 1px rgba(247,245,239,.12)}
+.sk-float-b svg{width:18px;height:18px}
+.sk-tabs{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:6;display:flex;gap:4px;padding:4px;border-radius:100px;background:rgba(247,245,239,.06);border:1px solid rgba(247,245,239,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sk-tab{position:relative;overflow:hidden;border:0;background:transparent;color:rgba(247,245,239,.62);font:600 .72rem/1 'DM Sans',sans-serif;letter-spacing:.01em;padding:8px 13px;border-radius:100px;cursor:pointer;white-space:nowrap;transition:color .3s,background-color .3s}
+.sk-tab:hover{color:var(--sk-cream)}
+.sk-tab.is-on{background:rgba(247,245,239,.92);color:#101C2C}
+.sk-tab::after{content:'';position:absolute;left:14%;right:14%;bottom:3px;height:2px;border-radius:2px;background:#E9A36B;transform:scaleX(0);transform-origin:left}
+.sk-showcase.is-playing .sk-tab.is-on::after{animation:skProg var(--sk-dur,3800ms) linear forwards}
+@keyframes skProg{to{transform:scaleX(1)}}
+.sk-tab:focus-visible{outline:2px solid #E9A36B;outline-offset:2px}
+/* entrance */
+html.js .sk-showcase .sk-main{opacity:0;translate:0 46px}
+html.js .sk-showcase .sk-back{opacity:0}
+html.js .sk-showcase .sk-float,html.js .sk-showcase .sk-tabs{opacity:0}
+html.js .sk-showcase.is-in .sk-main{opacity:1;translate:0 0;transition:transform .9s var(--ease-out),opacity 1s ease .1s,translate 1.3s var(--ease-out) .1s}
+html.js .sk-showcase.is-in .sk-back{opacity:.5;transition:opacity 1.2s ease .55s}
+.sk-showcase.is-in .sk-back-l{animation:skFanL 1.4s var(--ease-out) .45s backwards}
+.sk-showcase.is-in .sk-back-r{animation:skFanR 1.4s var(--ease-out) .45s backwards}
+@keyframes skFanL{from{transform:translate(-50%,-50%) rotate(0)}}
+@keyframes skFanR{from{transform:translate(-50%,-50%) rotate(0)}}
+html.js .sk-showcase.is-in .sk-float{opacity:1;transition:opacity .8s ease}
+.sk-showcase.is-in .sk-float-a{animation:skPop .9s var(--ease-out) 1s backwards,skDriftA 6.5s ease-in-out 2s infinite}
+.sk-showcase.is-in .sk-float-b{animation:skPop .9s var(--ease-out) 1.25s backwards,skDriftB 7.5s ease-in-out 2.3s infinite}
+html.js .sk-showcase.is-in[data-screen="1"] .sk-float-a{opacity:0;transition:opacity .45s ease}
+html.js .sk-showcase.is-in[data-screen="2"] .sk-float-b{opacity:0;transition:opacity .45s ease}
+html.js .sk-showcase.is-in .sk-tabs{opacity:1;transition:opacity .8s ease 1.4s}
+@keyframes skPop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes skDriftA{0%,100%{transform:translate(calc(var(--px,0) * 18px),calc(var(--py,0) * 18px))}50%{transform:translate(calc(var(--px,0) * 18px),calc(-8px + var(--py,0) * 18px))}}
+@keyframes skDriftB{0%,100%{transform:translate(calc(var(--px,0) * 24px),calc(var(--py,0) * 24px))}50%{transform:translate(calc(var(--px,0) * 24px),calc(7px + var(--py,0) * 24px))}}
+.sk-showcase.is-in .sk-main-in{animation:skBob 7s ease-in-out 1.8s infinite}
+.sk-note{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:.72rem;color:var(--text3)}
+@media(max-width:1100px) and (min-width:901px){.sk-back-l{transform:translate(calc(-50% - 104px),calc(-50% + 18px)) rotate(-9deg)}.sk-back-r{transform:translate(calc(-50% + 104px),calc(-50% + 30px)) rotate(9deg)}.sk-float-a{left:-6px}.sk-float-b{right:-6px}}
+@media(max-width:560px){
+  .sk-showcase{min-height:560px;padding:20px 12px 104px}
+  .sk-stage{height:450px}
+  .sk-phone.sk-main{width:198px;border-radius:38px;padding:7px}
+  .sk-main .sk-screen{border-radius:31px}
+  .sk-back{width:144px;border-radius:28px;padding:5px}
+  .sk-back .sk-screen{border-radius:23px}
+  .sk-back-l{transform:translate(calc(-50% - 92px),calc(-50% + 18px)) rotate(-9deg)}
+  .sk-back-r{transform:translate(calc(-50% + 92px),calc(-50% + 30px)) rotate(9deg)}
+  .sk-float{padding:8px 11px 8px 8px;gap:8px;border-radius:13px}
+  .sk-float b{font-size:.72rem}
+  .sk-float small{font-size:.58rem}
+  .sk-float i{width:27px;height:27px;border-radius:8px}
+  .sk-float-a{left:-4px;top:76%}
+  .sk-float-b{right:-4px;top:28%}
+  .sk-tabs{bottom:56px}
+  .sk-tab{font-size:.66rem;padding:7px 9px}
+  html.js .sk-showcase.is-in[data-screen="0"] .sk-float{opacity:0;transition:opacity .45s ease}
+}
+@media(prefers-reduced-motion:reduce){.sk-screen img{transition:opacity .3s ease;transform:none;filter:none}.sk-screen img.is-out{transform:none}.sk-main-in,.sk-halo{animation:none!important}}
+/* design-progress figures */
+.sk-proof{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:0;margin:24px 0 4px;border:1px solid var(--border2);border-radius:16px;background:rgba(108,59,255,.05);overflow:hidden}
+.sk-proof div{padding:14px 18px;border-left:1px solid var(--border2)}
+.sk-proof div:first-child{border-left:0}
+.sk-proof b{display:block;font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-proof b.sm{font-size:1.02rem;padding:.3rem 0 .15rem}
+.sk-proof span{display:block;font-size:.74rem;color:var(--text3);margin-top:4px;line-height:1.35}
+@media(max-width:480px){.sk-proof{grid-template-columns:1fr 1fr}.sk-proof div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--border2)}}
+/* products page: inside the design */
+.sk-feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+@media(max-width:1024px){.sk-feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sk-feat-grid{grid-template-columns:1fr}}
+.sk-feat-grid .lab-card h4{font-size:1rem}
 .work-card-img .mock-skalen{background:radial-gradient(120% 95% at 28% 0%,#1d3150 0%,var(--sk-navy) 50%,#0a121d 100%);opacity:1;position:relative;overflow:hidden}
-.work-card-img .mock-skalen img{width:58%;height:auto;object-fit:contain;transition:transform .7s var(--ease-out)}
-.work-card:hover .work-card-img .mock-skalen img{transform:scale(1.05)}
+.work-card-img .mock-skalen img.wk-word{position:relative;z-index:1;width:37%;height:auto;object-fit:contain;margin-right:41%;transition:transform .7s var(--ease-out)}
+.work-card:hover .work-card-img .mock-skalen img.wk-word{transform:scale(1.04)}
+.work-card-img .mock-skalen .wk-phone{position:absolute;right:9%;top:30px;width:132px;padding:5px;border-radius:26px;background:linear-gradient(150deg,#3a4558,#0a0f17 55%,#2a3446);box-shadow:inset 0 0 0 1px rgba(247,245,239,.16),0 24px 50px -16px rgba(0,0,0,.8);transform:rotate(-7deg);transition:transform .8s var(--ease-out)}
+.work-card:hover .work-card-img .mock-skalen .wk-phone{transform:rotate(-4deg) translateY(-12px)}
+.work-card-img .mock-skalen .wk-phone img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;border-radius:21px;animation:none}
+@media(max-width:400px){.work-card-img .mock-skalen img.wk-word{width:34%;margin-right:44%}.work-card-img .mock-skalen .wk-phone{width:112px;right:6%}}
 .work-card-img .mock-skalen::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent,rgba(247,245,239,.16),transparent);transform:translate3d(-140%,0,0) skewX(-18deg)}
 .work-card:hover .work-card-img .mock-skalen::after{transform:translate3d(320%,0,0) skewX(-18deg);transition:transform 1.1s var(--ease-out)}
 
@@ -967,8 +1053,13 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <div>
 <div class="product-badge">Orvexa Labs Product</div>
 <h2 class="sk-title"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228"></h2>
-<div class="product-status">Currently in development</div>
+<div class="product-status">In development · High-fidelity designs underway</div>
 <p style="margin-bottom:0">An AI-powered behaviour-change companion designed to help people understand their patterns, navigate difficult moments and regain control of their attention and habits.</p>
+<div class="sk-proof">
+<div><b data-count="13">13</b><span>product flows<br>designed</span></div>
+<div><b data-count="60" data-suffix="+">60+</b><span>high-fidelity<br>screens</span></div>
+<div><b class="sm">iOS &amp; Android</b><span>platform-specific<br>experiences</span></div>
+</div>
 <div class="product-feature-list">
 <div class="product-feature-item">AI-powered coaching</div>
 <div class="product-feature-item">Personalised behavioural insights</div>
@@ -980,15 +1071,25 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <a href="#" onclick="showPage('products')" class="btn btn-primary">Explore Skalen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
 <div class="built-by"><span class="built-by-mark" aria-hidden="true"></span>Built by <strong>Orvexa Labs</strong></div>
 </div>
-<div class="product-visual sk-visual">
+<div class="product-visual sk-visual sk-showcase" role="group" aria-label="Skalen app screens — early design preview">
 <div class="sk-grid" aria-hidden="true"></div>
-<div class="sk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-<svg class="sk-mark" viewBox="0 0 752 650" role="img" aria-label="Skalen logo mark">
-<defs><clipPath id="skClipA"><polygon points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></clipPath>
-<linearGradient id="skSheenA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101C2C" stop-opacity="0"/><stop offset=".5" stop-color="#101C2C" stop-opacity=".3"/><stop offset="1" stop-color="#101C2C" stop-opacity="0"/></linearGradient></defs>
-<g clip-path="url(#skClipA)"><path class="sk-ribbon" pathLength="1" d="M790,59 L247,59 L85,221 L284.7,420.7 L474,231.5 L667,427 L504.4,589.6 L-30,589.6"/><rect class="sk-sheen" x="-320" y="-80" width="240" height="810" fill="url(#skSheenA)"/></g>
-</svg>
-<div class="sk-chip">Coming Soon</div>
+<div class="sk-halo" aria-hidden="true"></div>
+<div class="sk-stage">
+<div class="sk-phone sk-back sk-back-l" aria-hidden="true"><div class="sk-screen"><img class="is-on" src="assets/skalen/skalen-insights.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><span class="sk-island"></span></div></div>
+<div class="sk-phone sk-back sk-back-r" aria-hidden="true"><div class="sk-screen"><img class="is-on" src="assets/skalen/skalen-complete.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><span class="sk-island"></span></div></div>
+<div class="sk-main-in"><div class="sk-phone sk-main"><div class="sk-screen">
+<img class="is-on" src="assets/skalen/skalen-today.webp" alt="Skalen Today screen: time in selected apps, pause moments and the latest pattern" width="600" height="1298" loading="lazy" decoding="async">
+<img src="assets/skalen/skalen-pause.webp" alt="Skalen pause moment: a gentle prompt after reopening the same app several times" width="600" height="1298" loading="lazy" decoding="async">
+<img src="assets/skalen/skalen-focus.webp" alt="Skalen Focus mode: an active study session with a countdown and distraction attempts" width="600" height="1298" loading="lazy" decoding="async">
+<span class="sk-island"></span>
+</div></div></div>
+<div class="sk-float sk-float-a" aria-hidden="true"><i><svg viewBox="0 0 752 650" aria-hidden="true"><polygon fill="currentColor" points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></svg></i><span><b>Pause for a second.</b><small>Pause moments</small></span></div>
+<div class="sk-float sk-float-b" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" stroke="rgba(247,245,239,.22)"/><path d="M12 3.5a8.5 8.5 0 0 1 8.2 10.7" stroke="#E9A36B"/></svg></i><span><b>Two hours, protected.</b><small>Focus mode</small></span></div>
+</div>
+<div class="sk-tabs" role="tablist" aria-label="Choose a screen">
+<button class="sk-tab is-on" role="tab" aria-selected="true" type="button">Today</button><button class="sk-tab" role="tab" aria-selected="false" type="button">Pause moments</button><button class="sk-tab" role="tab" aria-selected="false" type="button">Focus mode</button>
+</div>
+<div class="sk-chip">In development · Design preview</div>
 </div>
 </div>
 </div>
@@ -1240,7 +1341,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <div class="container-sm" style="padding:0">
 <div class="faq-list">
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What does Orvexa Labs actually do?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">We're a technology company. We build our own digital products, like Skalen, and we help other businesses build software, integrate AI, and automate their workflows.</div></div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is Skalen available to use right now?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Not yet. Skalen is currently in development. We'll share more as it gets closer to release — for now you can follow its progress on the Products page.</div></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is Skalen available to use right now?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Not yet. Skalen is in development: its core experience has already been designed in detail, and we'll share more as it gets closer to release. For now you can follow its progress on the Products page.</div></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you only work with businesses?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Most of our service work is with businesses, but we're always open to interesting projects and conversations — reach out and tell us what you're building.</div></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if I don't know exactly what technology I need?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">That's normal, and exactly what the discovery call is for. We start with your problem, not a pre-built package, and help you figure out whether the right answer is a website, an app, AI, automation, or something else entirely.</div></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do I own what you build for me?<span class="icon">+</span></div><div class="faq-a"><div class="faq-a-in">Yes. Once a project is paid in full, all code, design files and assets transfer to you. No lock-in.</div></div></div>
@@ -1281,8 +1382,13 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <div>
 <div class="product-badge">Orvexa Labs Product</div>
 <h2 class="sk-title"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228"></h2>
-<div class="product-status">Currently in development</div>
+<div class="product-status">In development · High-fidelity designs underway</div>
 <p style="margin-bottom:0">An AI-powered behaviour-change companion designed to help people understand their patterns, navigate difficult moments and regain control of their attention and habits.</p>
+<div class="sk-proof">
+<div><b data-count="13">13</b><span>product flows<br>designed</span></div>
+<div><b data-count="60" data-suffix="+">60+</b><span>high-fidelity<br>screens</span></div>
+<div><b class="sm">iOS &amp; Android</b><span>platform-specific<br>experiences</span></div>
+</div>
 <div class="product-feature-list">
 <div class="product-feature-item">AI-powered coaching</div>
 <div class="product-feature-item">Personalised behavioural insights</div>
@@ -1294,15 +1400,37 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <a href="#" onclick="showPage('contact')" class="btn btn-primary">Get Notified at Launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
 <div class="built-by"><span class="built-by-mark" aria-hidden="true"></span>Built by <strong>Orvexa Labs</strong></div>
 </div>
-<div class="product-visual sk-visual">
+<div class="product-visual sk-visual sk-showcase" role="group" aria-label="Skalen app screens — early design preview">
 <div class="sk-grid" aria-hidden="true"></div>
-<div class="sk-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-<svg class="sk-mark" viewBox="0 0 752 650" role="img" aria-label="Skalen logo mark">
-<defs><clipPath id="skClipB"><polygon points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></clipPath>
-<linearGradient id="skSheenB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101C2C" stop-opacity="0"/><stop offset=".5" stop-color="#101C2C" stop-opacity=".3"/><stop offset="1" stop-color="#101C2C" stop-opacity="0"/></linearGradient></defs>
-<g clip-path="url(#skClipB)"><path class="sk-ribbon" pathLength="1" d="M790,59 L247,59 L85,221 L284.7,420.7 L474,231.5 L667,427 L504.4,589.6 L-30,589.6"/><rect class="sk-sheen" x="-320" y="-80" width="240" height="810" fill="url(#skSheenB)"/></g>
-</svg>
-<div class="sk-chip">Coming Soon</div>
+<div class="sk-halo" aria-hidden="true"></div>
+<div class="sk-stage">
+<div class="sk-phone sk-back sk-back-l" aria-hidden="true"><div class="sk-screen"><img class="is-on" src="assets/skalen/skalen-insights.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><span class="sk-island"></span></div></div>
+<div class="sk-phone sk-back sk-back-r" aria-hidden="true"><div class="sk-screen"><img class="is-on" src="assets/skalen/skalen-complete.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"><span class="sk-island"></span></div></div>
+<div class="sk-main-in"><div class="sk-phone sk-main"><div class="sk-screen">
+<img class="is-on" src="assets/skalen/skalen-today.webp" alt="Skalen Today screen: time in selected apps, pause moments and the latest pattern" width="600" height="1298" loading="lazy" decoding="async">
+<img src="assets/skalen/skalen-pause.webp" alt="Skalen pause moment: a gentle prompt after reopening the same app several times" width="600" height="1298" loading="lazy" decoding="async">
+<img src="assets/skalen/skalen-focus.webp" alt="Skalen Focus mode: an active study session with a countdown and distraction attempts" width="600" height="1298" loading="lazy" decoding="async">
+<span class="sk-island"></span>
+</div></div></div>
+<div class="sk-float sk-float-a" aria-hidden="true"><i><svg viewBox="0 0 752 650" aria-hidden="true"><polygon fill="currentColor" points="752,0.6 645.7,118.3 272.2,118.3 169.5,221.4 283.8,336.3 412,206.3 533.6,206.6 746.4,419.6 751.1,431.6 533.1,649.6 0,649.6 110.8,529.6 481.9,529.6 583.4,427.2 474.2,316.3 346.4,444.3 219.6,444.1 0.5,220.3 218.6,0"/></svg></i><span><b>Pause for a second.</b><small>Pause moments</small></span></div>
+<div class="sk-float sk-float-b" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" stroke="rgba(247,245,239,.22)"/><path d="M12 3.5a8.5 8.5 0 0 1 8.2 10.7" stroke="#E9A36B"/></svg></i><span><b>Two hours, protected.</b><small>Focus mode</small></span></div>
+</div>
+<div class="sk-tabs" role="tablist" aria-label="Choose a screen">
+<button class="sk-tab is-on" role="tab" aria-selected="true" type="button">Today</button><button class="sk-tab" role="tab" aria-selected="false" type="button">Pause moments</button><button class="sk-tab" role="tab" aria-selected="false" type="button">Focus mode</button>
+</div>
+<div class="sk-chip">In development · Design preview</div>
+</div>
+</div>
+
+<div style="margin-top:72px">
+<div class="section-label">Inside the design</div>
+<h3 style="margin-bottom:10px">Designed flow by flow, before a line of production code.</h3>
+<p style="max-width:640px;margin-bottom:0">Skalen's core experience has been mapped and designed screen by screen — onboarding, permissions on iOS and Android, everyday use, empty and error states. A few of the ideas at its heart:</p>
+<div class="sk-feat-grid">
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg></div><h4>Pause moments</h4><p>When Skalen notices a likely automatic moment, like reopening the same app again and again, it offers a gentle pause. Every pause ends in the user's own choice.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Focus mode</h4><p>Set an intention, a duration and the apps to avoid. Skalen protects that time and asks before those apps open.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></div><h4>Insights in plain language</h4><p>Patterns explained in words, not dashboards, so people understand their habits instead of just counting them.</p></div>
+<div class="lab-card"><div class="lab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Privacy built in</h4><p>A dedicated privacy and data centre: see what Skalen can see, and download or delete your data at any time.</p></div>
 </div>
 </div>
 
@@ -1570,8 +1698,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <div class="work-split-label"><h3>Orvexa Products</h3><div class="line"></div></div>
 <div class="work-grid" style="margin-bottom:60px">
 <div class="work-card" onclick="showPage('products')">
-<div class="work-card-img"><div class="mock mock-skalen"><img src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228" loading="lazy"></div></div>
-<div class="work-card-body"><div class="work-tag">Orvexa Labs Product</div><h4>Skalen — AI Behaviour-Change Companion</h4><p>An AI-powered companion helping people regain control of their attention, habits and behaviour. Currently in development.</p><div class="work-metrics"><div class="metric"><span>AI</span><small>Coaching</small></div><div class="metric"><span>Private</span><small>By design</small></div><div class="metric"><span>Soon</span><small>Coming</small></div></div><a class="work-visit" href="#" onclick="event.stopPropagation();showPage('products')">Explore Skalen ↗</a></div>
+<div class="work-card-img"><div class="mock mock-skalen"><img class="wk-word" src="assets/skalen-wordmark.png" alt="Skalen" width="1179" height="228" loading="lazy"><div class="wk-phone" aria-hidden="true"><img src="assets/skalen/skalen-today.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div></div></div>
+<div class="work-card-body"><div class="work-tag">Orvexa Labs Product</div><h4>Skalen — AI Behaviour-Change Companion</h4><p>An AI-powered companion helping people regain control of their attention, habits and behaviour. In development, with its core experience already designed.</p><div class="work-metrics"><div class="metric"><span>13</span><small>Flows designed</small></div><div class="metric"><span>60+</span><small>Screens</small></div><div class="metric"><span>Private</span><small>By design</small></div></div><a class="work-visit" href="#" onclick="event.stopPropagation();showPage('products')">Explore Skalen ↗</a></div>
 </div>
 </div>
 
@@ -2580,17 +2708,74 @@ Motion.arm(document);
   }, { passive: true });
 })();
 
-// ── SKALEN SHOWCASE: mark and grid drift with the pointer ──
+// ── SKALEN SHOWCASE ──
+// Real screens from the Skalen product design cycle inside the phone (Today → Pause
+// moments → Focus mode). Plays only while on screen; tabs switch by hand; the scene
+// leans toward the pointer. Reduced motion: no auto-play, tabs still work.
 (function() {
-  if (!FINE || RM) return;
-  document.querySelectorAll('.sk-visual').forEach(v => {
-    v.addEventListener('pointermove', e => {
-      const r = v.getBoundingClientRect();
-      v.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      v.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  document.querySelectorAll('.sk-showcase').forEach(v => {
+    const shots = Array.from(v.querySelectorAll('.sk-main .sk-screen img'));
+    const tabs = Array.from(v.querySelectorAll('.sk-tab'));
+    const DUR = 3800;
+    v.dataset.screen = 0;
+    let i = 0, timer = 0, seen = false, held = false;
+    v.style.setProperty('--sk-dur', DUR + 'ms');
+    function show(n) {
+      n = (n + shots.length) % shots.length;
+      if (n === i) return;
+      const old = shots[i];
+      old.classList.remove('is-on'); old.classList.add('is-out');
+      setTimeout(() => old.classList.remove('is-out'), 1000);
+      i = n;
+      shots[i].classList.remove('is-out'); shots[i].classList.add('is-on');
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      v.dataset.screen = i;
+    }
+    function play() {
+      clearTimeout(timer);
+      const on = seen && !held && !document.hidden && !RM;
+      v.classList.toggle('is-playing', on);
+      // restart the progress bar on the active tab
+      const t = tabs[i]; if (t) { t.classList.remove('is-on'); void t.offsetWidth; t.classList.add('is-on'); }
+      if (on) timer = setTimeout(() => { show(i + 1); play(); }, DUR);
+    }
+    tabs.forEach((t, k) => t.addEventListener('click', () => { show(k); play(); }));
+    v.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (!e.target.classList.contains('sk-tab')) return;
+      show(i + (e.key === 'ArrowRight' ? 1 : -1)); tabs[i].focus(); play();
     });
-    v.addEventListener('pointerleave', () => { v.style.setProperty('--px', 0); v.style.setProperty('--py', 0); });
+    if (FINE) {
+      v.addEventListener('pointerenter', () => { held = true; play(); });
+      v.addEventListener('pointerleave', () => { held = false; play(); });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; play(); }, { threshold: 0.35 }).observe(v);
+    else { seen = true; play(); }
+    document.addEventListener('visibilitychange', play);
+    // the scene leans toward the pointer
+    if (FINE && !RM) {
+      v.addEventListener('pointermove', e => {
+        const r = v.getBoundingClientRect();
+        v.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        v.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      v.addEventListener('pointerleave', () => { v.style.setProperty('--px', 0); v.style.setProperty('--py', 0); });
+    }
   });
+  // design-progress figures count up when they come into view
+  const nums = document.querySelectorAll('.sk-proof b[data-count]');
+  if (RM || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    (function step(now) {
+      const p = Math.min(1, (now - t0) / 1400), v = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * v) + (p === 1 ? suf : '');
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { threshold: 0.6 });
+  nums.forEach(n => io.observe(n));
 })();
 
 // ── HERO ORBITAL SYSTEM ──
