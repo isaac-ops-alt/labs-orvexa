@@ -1,3 +1,46 @@
 {
-  "outputDirectory": "."
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node src/build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/services", "destination": "/en/services/", "permanent": false },
+    { "source": "/solutions", "destination": "/en/solutions/", "permanent": false },
+    { "source": "/products", "destination": "/en/products/", "permanent": false },
+    { "source": "/skalen", "destination": "/en/products/", "permanent": false },
+    { "source": "/lab", "destination": "/en/lab/", "permanent": false },
+    { "source": "/insights", "destination": "/en/insights/", "permanent": false },
+    { "source": "/blog", "destination": "/en/insights/", "permanent": false },
+    { "source": "/about", "destination": "/en/about/", "permanent": false },
+    { "source": "/work", "destination": "/en/work/", "permanent": false },
+    { "source": "/careers", "destination": "/en/careers/", "permanent": false },
+    { "source": "/contact", "destination": "/en/contact/", "permanent": false },
+    { "source": "/book", "destination": "/en/book-a-call/", "permanent": false },
+    { "source": "/pricing", "destination": "/en/engagement-models/", "permanent": false },
+    { "source": "/privacy", "destination": "/en/privacy/", "permanent": false },
+    { "source": "/terms", "destination": "/en/terms/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; frame-src https://cal.eu https://www.cal.eu https://app.eu.cal.com https://app.cal.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)\\.(png|jpg|webp)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    }
+  ]
 }
