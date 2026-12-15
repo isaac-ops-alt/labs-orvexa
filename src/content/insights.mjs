@@ -194,12 +194,21 @@ export const ARTICLES = [
   },
 ];
 
+// Cover images (Unsplash licence), stored locally in /assets/insights/
+const ALT = {
+  'first-ai-automation': { en: 'A humanoid robot reading on a bench', fr: 'Un robot humanoïde en train de lire sur un banc' },
+  'ai-employees': { en: 'Two colleagues working together at a computer', fr: 'Deux collègues travaillant ensemble devant un ordinateur' },
+  'workflows': { en: 'An analytics dashboard with charts on a laptop screen', fr: 'Un tableau de bord analytique avec des graphiques sur un écran' },
+  'responsible-ai': { en: 'Three-dimensional letters “AI” surrounded by network lines', fr: 'Les lettres « AI » en trois dimensions entourées de lignes de réseau' },
+  'security-ai': { en: 'Green computer code streaming down a dark screen', fr: 'Du code informatique vert défilant sur un écran sombre' },
+  'evaluate-proposal': { en: 'A team reviewing documents in a meeting', fr: 'Une équipe examinant des documents en réunion' },
+};
 ARTICLES.forEach(a => addRoute('art-' + a.id, `/en/insights/${a.slug.en}/`, `/fr/analyses/${a.slug.fr}/`));
 
 const fmt = (d, lang) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export const articleCard = (a, lang) => `<a class="blog-card" href="${url('art-' + a.id, lang)}">
-<div class="blog-card-img gen" aria-hidden="true"></div>
+<div class="blog-card-img"><img src="/assets/insights/${a.id}-sm.webp" alt="${ALT[a.id][lang]}" width="640" height="336" loading="lazy" decoding="async"></div>
 <div class="blog-card-body"><div class="blog-meta"><span class="blog-cat">${CATS[a.cat][lang]}</span><span>·</span><span>${a.mins} min</span></div><h3>${a.title[lang]}</h3><p>${a.excerpt[lang]}</p></div></a>`;
 
 const index = {
@@ -224,8 +233,8 @@ const posts = ARTICLES.map(a => ({
     const body = a.body[lang].replace(/\{\{([a-z-]+)\}\}/g, (_, k) => url(k, lang));
     const others = ARTICLES.filter(x => x.id !== a.id).slice(0, 3);
     return {
-      title: a.title[lang], desc: a.excerpt[lang], ogType: 'article',
-      schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title[lang], description: a.excerpt[lang], datePublished: a.date, inLanguage: lang,
+      title: a.title[lang], desc: a.excerpt[lang], ogType: 'article', ogImage: `/assets/insights/${a.id}.webp`,
+      schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title[lang], image: ORIGIN + `/assets/insights/${a.id}.webp`, description: a.excerpt[lang], datePublished: a.date, inLanguage: lang,
         author: { '@type': 'Organization', name: 'Orvexa Labs', url: ORIGIN }, publisher: { '@type': 'Organization', name: 'Orvexa Labs', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/apple-touch-icon.png' } },
         mainEntityOfPage: ORIGIN + url('art-' + a.id, lang) }],
       body: `<article><div class="page-hero" style="padding-bottom:20px"><div class="container-sm">
@@ -233,7 +242,7 @@ const posts = ARTICLES.map(a => ({
 <div class="blog-meta"><span class="blog-cat">${CATS[a.cat][lang]}</span><span>·</span><span>${a.mins} min</span><span>·</span><time datetime="${a.date}">${fmt(a.date, lang)}</time></div>
 <h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">${a.title[lang]}</h1>
 <p class="lede">${a.excerpt[lang]}</p></div></div>
-<div class="container-sm" style="padding-bottom:40px"><div class="article-cover" aria-hidden="true"><span>${CATS[a.cat][lang]}</span></div>
+<div class="container-sm" style="padding-bottom:40px"><figure class="article-cover article-photo"><img src="/assets/insights/${a.id}.webp" alt="${ALT[a.id][lang]}" width="1200" height="630" decoding="async" fetchpriority="high"><span>${CATS[a.cat][lang]}</span></figure>
 <div class="prose">${body}</div>
 <div class="article-end"><h2>${t('Want to apply this to your organisation?', 'Envie d’appliquer cela à votre organisation ?')}</h2><p style="margin-bottom:18px">${t('A short discovery call is enough to see whether there is a sensible next step.', 'Un court appel découverte suffit pour voir s’il existe une prochaine étape pertinente.')}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">${btn(url('book', lang), UI[lang].cta, { track: 'Discovery CTA', trackLabel: 'article-' + a.id })}${btn(url(a.cta[0], lang), a.cta[1][lang], { kind: 'secondary' })}</div></div>
