@@ -21,9 +21,9 @@ fs.mkdirSync(DIST, { recursive: true });
 // ── assets ──
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
 for (const legacy of ['logo.png', 'Orvexa logo.png']) if (fs.existsSync(path.join(ROOT, legacy))) fs.copyFileSync(path.join(ROOT, legacy), path.join(DIST, legacy));
-const css = [fs.readFileSync(path.join(STATIC, 'css/site.css'), 'utf8'), fs.readFileSync(path.join(STATIC, 'css/additions.css'), 'utf8')].join('\n')
+const css = [fs.readFileSync(path.join(STATIC, 'css/site.css'), 'utf8'), fs.readFileSync(path.join(STATIC, 'css/additions.css'), 'utf8'), fs.readFileSync(path.join(STATIC, 'css/season.css'), 'utf8')].join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
-const js = '(function(){"use strict";\n' + fs.readFileSync(path.join(STATIC, 'js/motion.js'), 'utf8') + '\n' + fs.readFileSync(path.join(STATIC, 'js/ui.js'), 'utf8') + '\n})();\n';
+const js = '(function(){"use strict";\n' + fs.readFileSync(path.join(STATIC, 'js/motion.js'), 'utf8') + '\n' + fs.readFileSync(path.join(STATIC, 'js/ui.js'), 'utf8') + '\n' + fs.readFileSync(path.join(STATIC, 'js/season.js'), 'utf8') + '\n})();\n';
 const boot = fs.readFileSync(path.join(STATIC, 'js/boot.js'), 'utf8');
 write('assets/css/site.css', css);
 write('assets/js/app.js', js);

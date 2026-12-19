@@ -1,0 +1,42 @@
+/* ===== Seasonal layer (active only when <html> has .is-festive) ===== */
+.season-snow {
+  position: fixed; inset: 0; z-index: 900; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.season-snow.on { opacity: 1; }
+
+/* festive cap on the header logo mark */
+.is-festive #nav .brand { position: relative; }
+.brand-cap {
+  position: absolute; left: .66em; top: -.56em; width: 1.42em; height: 1.1em;
+  pointer-events: none; transform: rotate(-14deg); transform-origin: 30% 90%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .45));
+  animation: capIn .9s cubic-bezier(.34, 1.56, .64, 1) .6s both;
+}
+.brand-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.is-festive #nav a.brand:hover .brand-cap { animation: capTip .9s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes capIn { from { opacity: 0; transform: translateY(-14px) rotate(-40deg) scale(.6); } to { opacity: 1; transform: rotate(-14deg); } }
+@keyframes capTip { 0% { transform: rotate(-14deg); } 35% { transform: rotate(-30deg) translateY(-3px); } 70% { transform: rotate(-8deg); } 100% { transform: rotate(-14deg); } }
+
+/* snow toggle */
+.season-toggle {
+  position: fixed; left: 18px; bottom: 18px; z-index: 950;
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px;
+  border-radius: 999px; border: 1px solid rgba(108, 59, 255, .3);
+  background: rgba(13, 13, 26, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: #e6e0ff; font: 600 12.5px/1 'DM Sans', system-ui, sans-serif; letter-spacing: .01em;
+  cursor: pointer; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .8), 0 0 24px rgba(108, 59, 255, .14);
+  transition: border-color .25s, background .25s, transform .25s, opacity .25s;
+  animation: toggleIn .6s ease 1.4s both;
+}
+.season-toggle:hover { border-color: rgba(192, 132, 252, .6); transform: translateY(-1px); }
+.season-toggle:focus-visible { outline: 2px solid #C084FC; outline-offset: 3px; }
+.season-toggle svg { width: 16px; height: 16px; fill: none; stroke: #C9B8FF; stroke-width: 1.8; stroke-linecap: round; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), stroke .25s; }
+.season-toggle[aria-pressed="true"] svg { transform: rotate(60deg); stroke: #E9E2FF; }
+.season-toggle[aria-pressed="false"] { opacity: .7; }
+.season-toggle[aria-pressed="false"] svg { stroke: #8a84a8; }
+@keyframes toggleIn { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 640px) {
+  .season-toggle { left: 12px; bottom: 12px; height: 34px; padding: 0 11px 0 9px; font-size: 11.5px; }
+}
+@media print { .season-snow, .season-toggle, .brand-cap { display: none !important; } }
