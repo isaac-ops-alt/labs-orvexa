@@ -1,5 +1,5 @@
 import { url, ORIGIN } from '../routes.mjs';
-import { btn, pageHero, section, title, ctaBlock, faq, note, ticks, stages, ICON } from '../ui.mjs';
+import { btn, pageHero, section, title, ctaBlock, faq, note, ticks, row } from '../ui.mjs';
 import { UI } from './common.mjs';
 import { PROJECTS, workCard } from './work.mjs';
 
@@ -10,7 +10,7 @@ export const SECTORS = [
     key: 'sol-education', icon: 'grad',
     name: { en: 'Education & training', fr: 'Éducation et formation' },
     card: { en: 'Digitising administration, academic reporting, fees and communication with parents and learners.', fr: 'Numériser l’administration, le suivi scolaire, les frais et la communication avec les familles et les apprenants.' },
-    h1: { en: 'Less paperwork. <span class="grad-text">More time for teaching.</span>', fr: 'Moins de paperasse. <span class="grad-text">Plus de temps pour enseigner.</span>' },
+    h1: { en: 'Less paperwork. More time for teaching.', fr: 'Moins de paperasse. Plus de temps pour enseigner.' },
     lede: { en: 'Schools, training centres and academies spend a great deal of time on registers, reports, fee tracking and messages. We help education institutions assess where digital tools can remove that burden, and build solutions that fit how they actually work.', fr: 'Écoles, centres de formation et académies consacrent beaucoup de temps aux registres, bulletins, suivis de paiements et messages. Nous aidons les établissements à identifier où le numérique peut alléger cette charge, et développons des solutions adaptées à leur fonctionnement réel.' },
     cta: { en: 'Discuss school digitisation', fr: 'Parler de la numérisation de votre établissement' },
     challenges: { en: [['Student records on paper or spreadsheets', 'Information about learners, classes and results spread across registers, files and personal computers.'], ['Time-consuming reporting', 'Report cards, attendance summaries and statistics compiled by hand each term.'], ['Fee administration', 'Tracking payments, balances and reminders without a reliable shared record.'], ['Communication with families', 'Announcements and individual messages scattered across calls, paper and chat groups.']],
@@ -26,7 +26,7 @@ export const SECTORS = [
     key: 'sol-sme', icon: 'building',
     name: { en: 'Small & medium businesses', fr: 'PME' },
     card: { en: 'Customer management, workflow automation, document management and reporting for growing businesses.', fr: 'Gestion clients, automatisation des processus, gestion documentaire et reporting pour les entreprises en croissance.' },
-    h1: { en: 'Run your business on systems, <span class="grad-text">not spreadsheets</span>.', fr: 'Pilotez votre entreprise avec des systèmes, <span class="grad-text">pas des tableurs</span>.' },
+    h1: { en: 'Run your business on systems, not spreadsheets.', fr: 'Pilotez votre entreprise avec des systèmes, pas des tableurs.' },
     lede: { en: 'As a business grows, the tools that worked at the start begin to hold it back. We help small and medium-sized businesses organise information, automate routine work and see their figures clearly.', fr: 'Quand une entreprise grandit, les outils du départ finissent par la freiner. Nous aidons les PME à organiser leurs informations, automatiser les tâches courantes et voir clairement leurs chiffres.' },
     cta: { en: 'Request a consultation', fr: 'Demander une consultation' },
     challenges: { en: [['Information everywhere', 'Customer details, orders and documents spread across phones, inboxes and files.'], ['Owner-dependent processes', 'Work that stalls whenever one key person is unavailable.'], ['No clear view of performance', 'Sales, costs and cash flow assembled manually, often too late to act.'], ['Admin crowding out growth', 'Hours spent on invoices, follow-ups and data entry instead of customers.']],
@@ -43,7 +43,7 @@ export const SECTORS = [
     key: 'sol-automotive', icon: 'car',
     name: { en: 'Automotive businesses', fr: 'Automobile' },
     card: { en: 'Websites, quotation and booking workflows and customer follow-up for garages and bodywork specialists.', fr: 'Sites web, demandes de devis, réservations et suivi client pour garages et carrossiers.' },
-    h1: { en: 'Turn website visitors into <span class="grad-text">booked jobs</span>.', fr: 'Transformez les visiteurs en <span class="grad-text">rendez-vous à l’atelier</span>.' },
+    h1: { en: 'Turn website visitors into booked jobs.', fr: 'Transformez les visiteurs en rendez-vous à l’atelier.' },
     lede: { en: 'Garages, body shops and automotive specialists win work when drivers can quickly see what they do, trust the quality and request a quote or booking. We build the digital front door and the workflow behind it.', fr: 'Garages, carrossiers et spécialistes de l’automobile gagnent des clients lorsque les automobilistes voient vite ce qu’ils font, ont confiance dans la qualité et peuvent demander un devis ou un rendez-vous. Nous construisons la vitrine numérique et le processus qui la soutient.' },
     cta: { en: 'Discuss your garage’s website', fr: 'Parler du site de votre garage' },
     challenges: { en: [['Hard to show quality online', 'Customers can’t see the standard of your work before calling.'], ['Enquiries by phone only', 'Missed calls become missed jobs, especially outside opening hours.'], ['Quotes handled ad hoc', 'Photos, details and prices exchanged across calls and messages.'], ['No follow-up', 'Past customers are rarely reminded about servicing or repairs.']],
@@ -60,7 +60,7 @@ export const SECTORS = [
     key: 'sol-ecommerce', icon: 'store',
     name: { en: 'Retail & e-commerce', fr: 'Commerce et e-commerce' },
     card: { en: 'Online stores, digital catalogues, order management, payment integrations and customer support automation.', fr: 'Boutiques en ligne, catalogues numériques, gestion des commandes, paiements et automatisation du service client.' },
-    h1: { en: 'Sell online with a store your customers <span class="grad-text">trust</span>.', fr: 'Vendez en ligne avec une boutique qui inspire <span class="grad-text">confiance</span>.' },
+    h1: { en: 'Sell online with a store your customers trust.', fr: 'Vendez en ligne avec une boutique qui inspire confiance.' },
     lede: { en: 'Whether you sell through social media today or already have a shop, we help retailers build online catalogues and stores, organise orders and connect payments, with an experience designed for mobile shoppers.', fr: 'Que vous vendiez aujourd’hui via les réseaux sociaux ou disposiez déjà d’une boutique, nous aidons les commerçants à créer catalogues et boutiques en ligne, organiser les commandes et connecter les paiements, avec une expérience pensée pour le mobile.' },
     cta: { en: 'Discuss your online store', fr: 'Parler de votre boutique en ligne' },
     challenges: { en: [['Orders managed in chat threads', 'Product questions, orders and payments mixed together in messages.'], ['No up-to-date catalogue', 'Customers ask what is available because there is no reliable list.'], ['Stock and orders out of sync', 'Selling items that are already gone, or losing track of orders.'], ['Repetitive customer questions', 'The same questions about sizes, delivery and payment, all day.']],
@@ -84,8 +84,8 @@ const APPROACH = {
   fr: [['Comprendre', 'Nous étudions votre fonctionnement actuel et les pertes de temps.'], ['Prioriser', 'Nous choisissons ensemble le premier problème à traiter et la façon de mesurer les progrès.'], ['Concevoir', 'Nous concevons la solution avec ceux qui l’utiliseront.'], ['Développer et lancer', 'Nous développons par étapes, testons avec vous et accompagnons le lancement.']],
 };
 
-export const sectorCard = (s, lang) => `<a class="sector" href="${url(s.key, lang)}"><div class="ico">${ICON[s.icon]}</div><h3>${s.name[lang]}</h3><p>${s.card[lang]}</p><span class="go">${lang === 'en' ? 'Explore solutions' : 'Voir les solutions'} →</span></a>`;
-export const moreCard = (s, lang) => `<a class="sector" href="${url('contact', lang)}"><div class="ico">${ICON[s.icon]}</div><h3>${s.name[lang]}</h3><p>${s.card[lang]}</p><span class="go">${lang === 'en' ? 'Talk to us about your needs' : 'Parlez-nous de vos besoins'} →</span></a>`;
+export const sectorRow = (s, lang) => row({ href: url(s.key, lang), icon: s.icon, name: s.name[lang], text: s.card[lang], go: lang === 'en' ? 'Explore solutions' : 'Voir les solutions' });
+export const moreRow = (s, lang) => row({ href: url('contact', lang), icon: s.icon, name: s.name[lang], text: s.card[lang], go: lang === 'en' ? 'Talk to us about your needs' : 'Parlez-nous de vos besoins' });
 export { MORE as MORE_SECTORS };
 
 const solutionPage = s => ({
@@ -97,14 +97,14 @@ const solutionPage = s => ({
       title: t(`Technology Solutions for ${s.name.en}`, `Solutions numériques — ${s.name.fr}`),
       desc: s.lede[lang],
       schema: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], serviceType: t('Custom software and digital solutions', 'Solutions numériques sur mesure'), description: s.card[lang], provider: { '@type': 'Organization', name: 'Orvexa Labs', url: ORIGIN } }],
-      body: pageHero({ crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Solutions', 'Solutions'), url('solutions', lang)], [s.name[lang]]], label: s.name[lang], h1: s.h1[lang], lede: s.lede[lang],
+      body: pageHero({ lang, crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Solutions', 'Solutions'), url('solutions', lang)], [s.name[lang]]], label: s.name[lang], h1: s.h1[lang], lede: s.lede[lang],
         ctas: btn(url('book', lang), s.cta[lang], { track: 'Discovery CTA', trackLabel: s.key }) + btn(url('contact', lang), UI[lang].enquiry, { kind: 'secondary' }) })
         + section(title({ label: t('Common challenges', 'Défis fréquents'), h2: t('Does this sound familiar?', 'Cela vous parle ?') }) + `<div class="challenge-grid">${s.challenges[lang].map(([h, p]) => `<div class="challenge"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`, { cls: 'tight' })
-        + section(title({ label: t('Potential solutions', 'Solutions possibles'), h2: t('What we can build with you', 'Ce que nous pouvons construire avec vous'), p: t('Each solution is designed around your organisation. Not every organisation needs all of these.', 'Chaque solution est conçue pour votre organisation. Toutes n’ont pas besoin de l’ensemble de ces éléments.') }) + `<div class="svc-grid">${s.solutions[lang].map(([h, p]) => `<div class="svc"><h3 style="font-size:1.02rem">${h}</h3><p>${p}</p></div>`).join('')}</div>`, { alt: true })
-        + section(`<div class="split"><div><div class="section-label">${t('Expected benefits', 'Bénéfices attendus')}</div><h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:18px">${t('What a good solution should change', 'Ce qu’une bonne solution doit changer')}</h2>${ticks(s.benefits[lang])}<p style="font-size:.85rem;margin-top:16px;color:var(--text3)">${t('Benefits depend on your starting point and how the solution is adopted. We agree measurable goals at the start; we don’t promise results we can’t evidence.', 'Les bénéfices dépendent de votre point de départ et de l’adoption de la solution. Nous fixons au départ des objectifs mesurables, sans promettre de résultats invérifiables.')}</p></div>
-<div><div class="section-label">${t('Our approach', 'Notre approche')}</div><div class="expect-list">${APPROACH[lang].map(([h, p], i) => `<div class="expect-item"><div class="expect-num">${String(i + 1).padStart(2, '0')}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div></div></div>`)
-        + section(`<div class="section-label">${t('Relevant evidence', 'Références')}</div><p style="max-width:680px;margin-bottom:${projects.length ? '28px' : '0'}">${s.evidence[lang]}</p>${projects.length ? `<div class="work-grid">${projects.map(p => workCard(p, lang)).join('')}</div>` : ''}`, { alt: true, cls: 'tight' })
-        + section(title({ label: 'FAQ', h2: t('Questions we often hear', 'Les questions que l’on nous pose') }) + faq(s.faq[lang]), { narrow: true })
+        + section(title({ label: t('Potential solutions', 'Solutions possibles'), h2: t('What we can build with you', 'Ce que nous pouvons construire avec vous'), p: t('Each solution is designed around your organisation. Not every organisation needs all of these.', 'Chaque solution est conçue pour votre organisation. Toutes n’ont pas besoin de l’ensemble de ces éléments.') }) + `<div class="svc-grid">${s.solutions[lang].map(([h, p]) => `<div class="svc"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`)
+        + section(`<div class="split"><div><p class="kick">${t('Expected benefits', 'Bénéfices attendus')}</p><h2>${t('What a good solution should change', 'Ce qu’une bonne solution doit changer')}</h2>${ticks(s.benefits[lang])}<p class="fine">${t('Benefits depend on your starting point and how the solution is adopted. We agree measurable goals at the start; we don’t promise results we can’t evidence.', 'Les bénéfices dépendent de votre point de départ et de l’adoption de la solution. Nous fixons au départ des objectifs mesurables, sans promettre de résultats invérifiables.')}</p></div>
+<div><p class="kick">${t('Our approach', 'Notre approche')}</p><div class="expect-list">${APPROACH[lang].map(([h, p], i) => `<div class="expect-item"><div class="expect-num">${String(i + 1).padStart(2, '0')}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div></div></div>`)
+        + section(`<p class="kick">${t('Relevant evidence', 'Références')}</p><p class="sub">${s.evidence[lang]}</p>${projects.length ? `<div class="work-grid">${projects.map(p => workCard(p, lang)).join('')}</div>` : ''}`, { cls: 'tight' })
+        + section(title({ h2: t('Questions we often hear', 'Les questions que l’on nous pose') }) + faq(s.faq[lang]), { duo: true })
         + ctaBlock({ label: s.name[lang], h2: t('Let’s look at your situation together.', 'Étudions ensemble votre situation.'), p: t('A free 30-minute discovery call to understand your organisation and whether we can help.', 'Un appel découverte gratuit de 30 minutes pour comprendre votre organisation et voir si nous pouvons vous aider.'),
           primary: btn(url('book', lang), s.cta[lang], { track: 'Discovery CTA', trackLabel: s.key + '-footer' }), secondary: btn(url('contact', lang), UI[lang].enquiry, { kind: 'secondary' }) }),
     };
@@ -118,11 +118,11 @@ const index = {
     return {
       title: t('Solutions by Sector — Education, SMEs, Automotive, E-commerce', 'Solutions par secteur — éducation, PME, automobile, e-commerce'),
       desc: t('Technology solutions organised around business problems: education and training, small and medium businesses, automotive, retail and e-commerce.', 'Des solutions numériques organisées autour des problèmes métier : éducation et formation, PME, automobile, commerce et e-commerce.'),
-      body: pageHero({ crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Solutions', 'Solutions')]], label: t('Solutions', 'Solutions'),
-        h1: t('Start with your sector’s <span class="grad-text">real problems</span>.', 'Partir des <span class="grad-text">vrais problèmes</span> de votre secteur.'),
+      body: pageHero({ lang, crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Solutions', 'Solutions')]], label: t('Solutions', 'Solutions'),
+        h1: t('Start with your sector’s real problems.', 'Partir des vrais problèmes de votre secteur.'),
         lede: t('You shouldn’t need to understand APIs or AI architecture to find a useful solution. Choose your sector to see the challenges we can assess and the kinds of solutions we can design with you.', 'Inutile de maîtriser les API ou l’architecture de l’IA pour trouver une solution utile. Choisissez votre secteur pour découvrir les défis que nous pouvons analyser et les solutions que nous pouvons concevoir avec vous.') })
-        + section(`<div class="sector-grid">${SECTORS.map(s => sectorCard(s, lang)).join('')}${MORE.map(s => moreCard(s, lang)).join('')}</div>
-<div style="margin-top:30px">${note(t('These are areas where we can assess your situation and design a solution. Where we have delivered relevant work, each page shows it. Where we haven’t yet, we say so.', 'Ce sont des domaines où nous pouvons analyser votre situation et concevoir une solution. Lorsque nous avons des réalisations pertinentes, chaque page les présente. Lorsque ce n’est pas encore le cas, nous le disons.'))}</div>`, { cls: 'tight' })
+        + section(`<ul class="rows">${SECTORS.map(s => sectorRow(s, lang)).join('')}${MORE.map(s => moreRow(s, lang)).join('')}</ul>
+<div class="after">${note(t('These are areas where we can assess your situation and design a solution. Where we have delivered relevant work, each page shows it. Where we haven’t yet, we say so.', 'Ce sont des domaines où nous pouvons analyser votre situation et concevoir une solution. Lorsque nous avons des réalisations pertinentes, chaque page les présente. Lorsque ce n’est pas encore le cas, nous le disons.'))}</div>`, { cls: 'tight' })
         + ctaBlock({ h2: t('Don’t see your sector?', 'Votre secteur n’apparaît pas ?'), p: t('The approach is the same everywhere: understand the problem first. Tell us what is slowing your organisation down.', 'La démarche est partout la même : comprendre d’abord le problème. Dites-nous ce qui ralentit votre organisation.'),
           primary: btn(url('book', lang), UI[lang].cta, { track: 'Discovery CTA', trackLabel: 'solutions' }), secondary: btn(url('contact', lang), UI[lang].enquiry, { kind: 'secondary' }) }),
     };

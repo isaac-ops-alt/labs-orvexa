@@ -1,5 +1,5 @@
 import { url, addRoute, ORIGIN } from '../routes.mjs';
-import { btn, pageHero, section } from '../ui.mjs';
+import { btn, crumbs, headline, pageHero, section } from '../ui.mjs';
 import { UI } from './common.mjs';
 
 const CATS = {
@@ -218,10 +218,10 @@ const index = {
     return {
       title: t('Insights — Practical Thinking on AI, Automation & Software', 'Analyses — IA, automatisation et logiciel, en pratique'),
       desc: t('Practical articles for business leaders and technical teams on AI adoption, automation, software and security.', 'Des articles pratiques pour dirigeants et équipes techniques sur l’adoption de l’IA, l’automatisation, le logiciel et la sécurité.'),
-      body: pageHero({ crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Insights', 'Analyses')]], label: t('Insights', 'Analyses'),
-        h1: t('Practical thinking on <span class="grad-text">technology</span>.', 'Des analyses <span class="grad-text">concrètes</span> sur la technologie.'),
+      body: pageHero({ lang, crumbs: [[t('Home', 'Accueil'), url('home', lang)], [t('Insights', 'Analyses')]], label: t('Insights', 'Analyses'),
+        h1: t('Practical thinking on technology.', 'Des analyses concrètes sur la technologie.'),
         lede: t('Short, useful articles for decision-makers and technical teams: how to approach AI, automation, software projects and security without the hype.', 'Des articles courts et utiles pour les décideurs et les équipes techniques : comment aborder l’IA, l’automatisation, les projets logiciels et la sécurité, sans effet de mode.') })
-        + section(`<div class="blog-grid">${ARTICLES.slice().reverse().map(a => articleCard(a, lang)).join('')}</div>`, { cls: 'tight' }),
+        + section(`<div class="reads-grid">${ARTICLES.slice().reverse().map(a => articleCard(a, lang)).join('')}</div>`, { cls: 'tight' }),
     };
   },
 };
@@ -237,17 +237,17 @@ const posts = ARTICLES.map(a => ({
       schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title[lang], image: ORIGIN + `/assets/insights/${a.id}.webp`, description: a.excerpt[lang], datePublished: a.date, inLanguage: lang,
         author: { '@type': 'Organization', name: 'Orvexa Labs', url: ORIGIN }, publisher: { '@type': 'Organization', name: 'Orvexa Labs', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/apple-touch-icon.png' } },
         mainEntityOfPage: ORIGIN + url('art-' + a.id, lang) }],
-      body: `<article><div class="page-hero" style="padding-bottom:20px"><div class="container-sm">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="${url('home', lang)}">${t('Home', 'Accueil')}</a><span aria-hidden="true">/</span><a href="${url('insights', lang)}">${t('Insights', 'Analyses')}</a></nav>
-<div class="blog-meta"><span class="blog-cat">${CATS[a.cat][lang]}</span><span>·</span><span>${a.mins} min</span><span>·</span><time datetime="${a.date}">${fmt(a.date, lang)}</time></div>
-<h1 style="font-size:clamp(1.9rem,4.4vw,3rem)">${a.title[lang]}</h1>
-<p class="lede">${a.excerpt[lang]}</p></div></div>
-<div class="container-sm" style="padding-bottom:40px"><figure class="article-cover article-photo"><img src="/assets/insights/${a.id}.webp" alt="${ALT[a.id][lang]}" width="1200" height="630" decoding="async" fetchpriority="high"><span>${CATS[a.cat][lang]}</span></figure>
-<div class="prose">${body}</div>
-<div class="article-end"><h2>${t('Want to apply this to your organisation?', 'Envie d’appliquer cela à votre organisation ?')}</h2><p style="margin-bottom:18px">${t('A short discovery call is enough to see whether there is a sensible next step.', 'Un court appel découverte suffit pour voir s’il existe une prochaine étape pertinente.')}</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px">${btn(url('book', lang), UI[lang].cta, { track: 'Discovery CTA', trackLabel: 'article-' + a.id })}${btn(url(a.cta[0], lang), a.cta[1][lang], { kind: 'secondary' })}</div></div>
+      body: `<article><div class="ph ph-solo ph-read"><div class="wrap">
+${crumbs([[t('Home', 'Accueil'), url('home', lang)], [t('Insights', 'Analyses'), url('insights', lang)]])}
+<h1>${headline(a.title[lang])}</h1>
+<p class="ph-lede">${a.excerpt[lang]}</p>
+<p class="kick kick-dim">${CATS[a.cat][lang]} · ${a.mins} min · <time datetime="${a.date}">${fmt(a.date, lang)}</time></p></div>
+<div class="wrap"><figure class="lead-shot"><picture><img src="/assets/insights/${a.id}.webp" alt="${ALT[a.id][lang]}" width="1200" height="630" decoding="async" fetchpriority="high"></picture></figure></div></div>
+<div class="wrap read"><div class="prose">${body}</div>
+<div class="article-end"><h2>${t('Want to apply this to your organisation?', 'Envie d’appliquer cela à votre organisation ?')}</h2><p>${t('A short discovery call is enough to see whether there is a sensible next step.', 'Un court appel découverte suffit pour voir s’il existe une prochaine étape pertinente.')}</p>
+<div class="hx-ctas">${btn(url('book', lang), UI[lang].cta, { track: 'Discovery CTA', trackLabel: 'article-' + a.id })}${btn(url(a.cta[0], lang), a.cta[1][lang], { kind: 'secondary' })}</div></div>
 </div></article>`
-        + section(`<h2 style="font-size:1.5rem;margin-bottom:28px">${t('More insights', 'D’autres analyses')}</h2><div class="blog-grid">${others.map(o => articleCard(o, lang)).join('')}</div>`, { alt: true, cls: 'tight' }),
+        + section(`<h2>${t('More insights', 'D’autres analyses')}</h2><div class="reads-grid">${others.map(o => articleCard(o, lang)).join('')}</div>`, { cls: 'tight' }),
     };
   },
 }));

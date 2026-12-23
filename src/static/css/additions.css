@@ -224,7 +224,6 @@ button.faq-q{width:100%;background:none;border:0;color:inherit;font:inherit;text
 .nf .big{font-family:'Syne',sans-serif;font-size:clamp(5rem,18vw,11rem);font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
 
 /* Lighter motion on small / low-power screens */
-@media(max-width:768px){.hero-orbit{opacity:.75}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
 /* home: odd last card in the 'why' grid spans both columns */

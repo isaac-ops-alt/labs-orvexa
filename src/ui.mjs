@@ -1,6 +1,8 @@
 // Small HTML building blocks shared by every page. Content is authored by us (no user
 // input reaches the build), so strings are inserted as trusted HTML.
 export const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+export const ARROW_NE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M2 22 22 2M5 2h17v17"/></svg>';
+export const ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M3.5 13.5 12 22l8.5-8.5"/></svg>';
 export const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 const P = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -34,41 +36,65 @@ export const ICON = {
   people: P('<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>'),
 };
 
+// primary = violet block, anything else = underlined text link
 export const btn = (href, label, o = {}) => {
-  const kind = o.kind || 'primary';
-  const cls = kind === 'liquid' ? 'btn-liquid' : kind === 'ghost' ? 'btn btn-ghost' : `btn btn-${kind}${o.sm ? ' btn-sm' : ''}`;
   const tr = o.track ? ` data-track="${o.track}"${o.trackLabel ? ` data-track-label="${o.trackLabel}"` : ''}` : '';
   const ext = o.external ? ' target="_blank" rel="noopener"' : '';
-  return `<a href="${href}" class="${cls}${o.cls ? ' ' + o.cls : ''}"${tr}${ext}>${label}${kind === 'ghost' || o.noArrow ? '' : ' ' + ARROW}</a>`;
+  return `<a href="${href}" class="${(o.kind || 'primary') === 'primary' ? 'hx-btn' : 'hx-link'}"${tr}${ext}>${label}${ARROW_NE}</a>`;
 };
 
 export const crumbs = list => `<nav class="crumbs" aria-label="Breadcrumb">${list.map(([label, href], i) =>
   (i ? '<span aria-hidden="true">/</span>' : '') + (href ? `<a href="${href}">${label}</a>` : `<span aria-current="page">${label}</span>`)).join('')}</nav>`;
 
-export const pageHero = ({ crumbs: c, label, h1, lede, ctas = '', after = '' }) => `
-<div class="page-hero"><div class="container">
-${c ? crumbs(c) : ''}${label ? `<div class="section-label">${label}</div>` : ''}
-<h1>${h1}</h1>
-${lede ? `<p class="lede">${lede}</p>` : ''}
-${ctas ? `<div class="hero-ctas">${ctas}</div>` : ''}${after}
-</div></div>`;
+// The turning mark. `small` always uses the lighter film (inner pages show it at a smaller size).
+export const orbit = (lang, small) => {
+  const film = '/assets/home/orvexa-orbit';
+  // homepage film: one bead is missing from it, ion.js draws that one so that it can leave
+  const src = small ? `data-video="${film}-small.mp4" data-video-small="${film}-small.mp4"` : `data-video="${film}-ion.mp4" data-video-small="${film}-ion-small.mp4" data-ion="/assets/home/orvexa-ion.webp"`;
+  return `<div class="orbit" data-orbit ${src} aria-hidden="true"><picture><source media="(max-width:599px)" srcset="${film}-small.webp" width="704" height="598"><img src="${film}.webp" srcset="${film}-small.webp 704w, ${film}.webp 1056w" sizes="${small ? '(min-width:900px) 44vw, 70vw' : '(min-width:900px) min(50vw,804px), 600px'}" alt="" width="1056" height="896" fetchpriority="high" decoding="async"></picture></div>
+<button class="hold" type="button" data-hold hidden aria-pressed="false" aria-label="${lang === 'en' ? 'Pause animations' : 'Mettre les animations en pause'}"><i aria-hidden="true"></i></button>`;
+};
 
-export const section = (inner, o = {}) => `<section${o.id ? ` id="${o.id}"` : ''} class="${[o.alt ? 'sec-alt' : '', o.cls || ''].join(' ').trim()}"${o.aria ? ` aria-labelledby="${o.aria}"` : ''}><div class="${o.narrow ? 'container-sm' : 'container'}">${inner}</div></section>`;
+// Headline: words rise one after the other, a final full stop becomes the violet dot.
+export const headline = html => {
+  const dot = /\.$/.test(html);
+  let i = 0;
+  const words = html.replace(/\.$/, '').split(/ (?![?!;:»])(?<!« )/);
+  return words.map((w, k) => `<span class="wd" style="--i:${i++}">${w}${dot && k === words.length - 1 ? '<span class="dot">.</span>' : ''}</span>`).join(' ');
+};
+const plain = html => html.replace(/<[^>]+>/g, '');
 
-export const title = ({ label, h2, p, center, id }) => `<div class="section-title${center ? ' center' : ''}">
-${label ? `<div class="section-label"${center ? ' style="justify-content:center"' : ''}>${label}</div>` : ''}
-<h2${id ? ` id="${id}"` : ''}>${h2}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
+export const pageHero = ({ lang, crumbs: c, label, h1, lede, ctas = '', after = '' }) => {
+  const last = c && c[c.length - 1][0], n = plain(h1).length;
+  return `
+<div class="ph${after ? ' ph-solo' : ''}"><div class="wrap ph-grid"><div class="ph-copy">
+${c ? crumbs(c) : ''}${label && label !== last ? `<p class="kick">${label}</p>` : ''}
+<h1${n > 44 ? ' class="long"' : ''}>${headline(h1)}</h1>
+${lede ? `<p class="ph-lede">${lede}</p>` : ''}
+${ctas ? `<div class="hx-ctas">${ctas}</div>` : ''}</div>
+${after ? '' : orbit(lang, true)}</div>
+${after || '<div class="wrap"><div class="rule"><span class="marker" data-marker></span></div></div>'}</div>`;
+};
 
-export const faq = items => `<div class="faq-list">${items.map(([q, a], i) => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${q}<span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in">${a}</div></div></div>`).join('')}</div>`;
+// `duo`: heading on the left, content on the right (used for questions)
+export const section = (inner, o = {}) => `<section${o.id ? ` id="${o.id}"` : ''} class="${['sec', o.cls || ''].join(' ').trim()}"><div class="wrap${o.duo ? ' duo' : ''}">${inner}</div></section>`;
 
-export const ctaBlock = ({ label, h2, p, primary, secondary }) => `<section style="padding-bottom:110px"><div class="container"><div class="cta-block">
-${label ? `<div class="section-label" style="justify-content:center;margin-bottom:20px">${label}</div>` : ''}
-<h2>${h2}</h2><p>${p}</p><div class="cta-btns">${primary}${secondary || ''}</div></div></div></section>`;
+export const title = ({ label, h2, p }) => `<div class="head">${label ? `<p class="kick">${label}</p>` : ''}<h2>${h2}</h2>${p ? `<p class="sub">${p}</p>` : ''}</div>`;
+
+export const faq = items => `<div class="faq-list">${items.map(([q, a]) => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${q}<span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in">${a}</div></div></div>`).join('')}</div>`;
+
+export const ctaBlock = ({ h2, p, primary, secondary }) => `<section class="close"><div class="wrap">
+<span class="close-mark" aria-hidden="true"></span>
+<h2 data-fill>${h2}</h2><p class="sub">${p}</p><div class="hx-ctas">${primary}${secondary || ''}</div></div></section>`;
 
 export const note = html => `<div class="note">${ICON.info}<div>${html}</div></div>`;
 
 export const ticks = list => `<ul class="ticks">${list.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
-export const stages = list => `<div class="stages">${list.map((s, i) => `<div class="stage"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${s[0]}</h3><p>${s[1]}</p>${s[2] ? `<div class="out"><b>${s[3] || ''}</b>${s[2]}</div>` : ''}</div>`).join('')}</div>`;
+const n2 = n => String(n).padStart(2, '0');
+export const stages = list => `<ol class="steps">${list.map((s, i) => `<li><span class="more-n" aria-hidden="true">${n2(i + 1)}</span><h3>${s[0]}</h3><p>${s[1]}</p>${s[2] ? `<p class="out"><span>${s[3] || ''}</span>${s[2]}</p>` : ''}</li>`).join('')}</ol>`;
+
+// a list of destinations: icon, name, one line, arrow
+export const row = ({ href, icon, name, text, tag, go }) => `<li><a class="row" href="${href}"><span class="ico">${ICON[icon]}</span><h3>${name}</h3><p>${tag ? `<span class="tag">${tag}</span>` : ''}${text}</p><span class="go"><span>${go}</span>${ARROW_NE}</span></a></li>`;
 
 export const jsonld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;

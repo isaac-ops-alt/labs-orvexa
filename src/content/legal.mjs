@@ -1,12 +1,13 @@
 import { url } from '../routes.mjs';
+import { crumbs, headline } from '../ui.mjs';
 import { SITE } from './common.mjs';
 
 // NOTE: these texts describe the site's actual data practices as implemented.
 // They have not been reviewed by a lawyer — see docs/IMPLEMENTATION-REPORT.md.
-const wrap = (lang, h1, updated, html) => `<div class="page-hero" style="padding-bottom:20px"><div class="container-sm">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="${url('home', lang)}">${lang === 'en' ? 'Home' : 'Accueil'}</a><span aria-hidden="true">/</span><span aria-current="page">${h1}</span></nav>
-<div class="section-label">${lang === 'en' ? 'Legal' : 'Informations légales'}</div><h1 style="font-size:clamp(2rem,4.4vw,3rem)">${h1}</h1><p class="lede">${updated}</p></div></div>
-<div class="container-sm" style="padding-bottom:100px"><div class="prose">${html}</div></div>`;
+const wrap = (lang, h1, updated, html) => `<div class="ph ph-solo ph-read"><div class="wrap">
+${crumbs([[lang === 'en' ? 'Home' : 'Accueil', url('home', lang)], [h1]])}
+<h1>${headline(h1)}</h1><p class="ph-lede">${updated}</p></div></div>
+<div class="wrap read"><div class="prose">${html}</div></div>`;
 
 const privacy = {
   key: 'privacy', section: '',

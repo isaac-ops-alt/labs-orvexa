@@ -1,13 +1,15 @@
 import { ORIGIN, url } from './routes.mjs';
 import { SITE, UI, MENU } from './content/common.mjs';
-import { ARROW, CHEVRON, jsonld } from './ui.mjs';
+import { ARROW_NE, CHEVRON, jsonld } from './ui.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const BRAND = cls => `<span class="brand-mark" aria-hidden="true"></span><span class="brand-rule" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"><span class="brand-name">ORVEXA</span><span class="brand-sub">LABS</span></span>`;
 
 function nav(lang, page) {
-  const t = UI[lang], n = t.nav, other = lang === 'en' ? 'fr' : 'en';
+  const t = UI[lang], n = t.nav;
   const here = page.alt || {};
+  // current language first
+  const langs = lang === 'fr' ? ['fr', 'en'] : ['en', 'fr'];
   const drop = (id, label, items, allKey, allLabel) => `<div class="nav-item"><button class="nav-drop${page.section === id ? ' active' : ''}" type="button" aria-expanded="false" aria-controls="menu-${id}">${label} ${CHEVRON}</button>
 <div class="nav-menu" id="menu-${id}">${items.map(([k, l]) => `<a href="${url(k, lang)}"${page.key === k ? ' class="active" aria-current="page"' : ''}>${l[lang][0]}<small>${l[lang][1]}</small></a>`).join('')}${allKey ? `<a class="nav-menu-all" href="${url(allKey, lang)}">${allLabel} →</a>` : ''}</div></div>`;
   const link = (k, label, sec) => `<a href="${url(k, lang)}"${page.section === sec ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
@@ -24,13 +26,13 @@ ${link('products', n.products, 'products')}
 ${link('lab', n.lab, 'lab')}
 ${link('insights', n.insights, 'insights')}
 ${drop('company', n.company, company)}
-<a href="${url('book', lang)}" class="btn btn-primary btn-sm nav-cta nav-cta-m" data-track="Discovery CTA" data-track-label="nav-mobile">${t.cta} ${ARROW}</a>
+<a href="${url('book', lang)}" class="btn btn-primary btn-sm nav-cta nav-cta-m" data-track="Discovery CTA" data-track-label="nav-mobile">${t.cta} ${ARROW_NE}</a>
 </div>
 <div class="nav-right">
 <div class="lang-switch" role="group" aria-label="${t.language}">
-<a href="${here.en || url('home', 'en')}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${here.fr || url('home', 'fr')}" hreflang="fr" lang="fr"${lang === 'fr' ? ' aria-current="true"' : ''}>FR</a>
+${langs.map(l => `<a href="${here[l] || url('home', l)}" hreflang="${l}" lang="${l}"${lang === l ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}
 </div>
-<a href="${url('book', lang)}" class="btn btn-primary btn-sm nav-cta" data-track="Discovery CTA" data-track-label="nav">${t.ctaShort} ${ARROW}</a>
+<a href="${url('book', lang)}" class="btn btn-primary btn-sm nav-cta" data-track="Discovery CTA" data-track-label="nav">${t.ctaShort} ${ARROW_NE}</a>
 <button class="nav-mobile-toggle" id="mobileToggle" type="button" aria-label="${n.menu}" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </div>
 </div></div></nav>`;
@@ -89,17 +91,17 @@ ${alt.en ? `<link rel="alternate" hreflang="x-default" href="${ORIGIN + alt.en}"
 <meta name="twitter:title" content="${esc(page.ogTitle || title)}">
 <meta name="twitter:description" content="${esc(page.desc)}">
 <meta name="twitter:image" content="${ORIGIN}${page.ogImage || '/assets/og-image.jpg'}">
-<meta name="theme-color" content="#080810">
+<meta name="theme-color" content="#08080A">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=${assets.css}">
 <script src="/assets/js/boot.js?v=${assets.boot}"></script>
 ${(page.schema || []).map(jsonld).join('\n')}
 </head>
-<body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
+<body class="v2">
 <a class="skip-link" href="#main">${t.skip}</a>
 ${page.loader ? `<div id="loader" aria-hidden="true"><div class="brand brand--intro"><span class="brand-mark" aria-hidden="true"></span><span class="brand-rule" aria-hidden="true"></span><span class="brand-word" aria-hidden="true"><span class="brand-name"><span>O</span><span>R</span><span>V</span><span>E</span><span>X</span><span>A</span></span><span class="brand-sub">LABS</span></span></div></div>` : ''}
 <div id="progress-bar" aria-hidden="true"></div>

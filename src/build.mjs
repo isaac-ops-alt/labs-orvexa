@@ -21,9 +21,9 @@ fs.mkdirSync(DIST, { recursive: true });
 // ── assets ──
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
 for (const legacy of ['logo.png', 'Orvexa logo.png']) if (fs.existsSync(path.join(ROOT, legacy))) fs.copyFileSync(path.join(ROOT, legacy), path.join(DIST, legacy));
-const css = [fs.readFileSync(path.join(STATIC, 'css/site.css'), 'utf8'), fs.readFileSync(path.join(STATIC, 'css/additions.css'), 'utf8'), fs.readFileSync(path.join(STATIC, 'css/season.css'), 'utf8')].join('\n')
+const css = ['site', 'additions', 'season', 'theme', 'pages'].map(f => fs.readFileSync(path.join(STATIC, `css/${f}.css`), 'utf8')).join('\n')
   .replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
-const js = '(function(){"use strict";\n' + fs.readFileSync(path.join(STATIC, 'js/motion.js'), 'utf8') + '\n' + fs.readFileSync(path.join(STATIC, 'js/ui.js'), 'utf8') + '\n' + fs.readFileSync(path.join(STATIC, 'js/season.js'), 'utf8') + '\n})();\n';
+const js = '(function(){"use strict";\n' + ['motion', 'theme', 'ion', 'ui', 'season'].map(f => fs.readFileSync(path.join(STATIC, `js/${f}.js`), 'utf8')).join('\n') + '\n})();\n';
 const boot = fs.readFileSync(path.join(STATIC, 'js/boot.js'), 'utf8');
 write('assets/css/site.css', css);
 write('assets/js/app.js', js);
@@ -66,9 +66,9 @@ write('index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <link rel="canonical" href="${ORIGIN}/en/">
 <link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="fr" href="${ORIGIN}/fr/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/en/">
 <meta property="og:title" content="Orvexa Labs — Technology, AI &amp; Software"><meta property="og:image" content="${ORIGIN}/assets/og-image.jpg"><meta property="og:url" content="${ORIGIN}/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png"><meta name="theme-color" content="#080810">
+<link rel="icon" type="image/png" href="/assets/favicon.png"><meta name="theme-color" content="#08080A">
 <script src="/assets/js/lang-root.js?v=${hash(fs.readFileSync(path.join(STATIC, 'js/lang-root.js'), 'utf8'))}"></script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080810;color:#f0eeff;font:16px/1.6 system-ui,sans-serif}a{color:#C084FC;margin:0 12px;font-weight:600}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#08080A;color:#F5F5F4;font:16px/1.6 system-ui,sans-serif}a{color:#B197FF;margin:0 12px;font-weight:600}</style>
 </head><body><p><a href="/en/" hreflang="en">English</a> · <a href="/fr/" hreflang="fr">Français</a></p></body></html>`);
 
 // ── 404 ──

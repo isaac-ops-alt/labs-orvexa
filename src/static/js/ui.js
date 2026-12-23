@@ -61,6 +61,7 @@ document.querySelectorAll('.lang-switch a').forEach(a => a.addEventListener('cli
     const open = items.find(i => i.classList.contains('open'));
     closeAll();
     if (open) open.querySelector('.nav-drop').focus();
+    else if (links.classList.contains('open')) { toggle.click(); toggle.focus(); }
   });
 })();
 
